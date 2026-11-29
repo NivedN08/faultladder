@@ -271,22 +271,37 @@ def _robot(robot: str, out: str) -> tuple[str, Path]:
     return f"{robot}_", Path(out) / robot
 
 
+# The baselines and seeds trained on each robot.
+TRAINED = {
+    "go1": ("nodr,default,wide,privileged,recurrent", "0,1,2,3,4"),
+    "g1": ("nodr,default,wide,privileged", "0,1,2"),
+}
+
+
+def _runs(robot: str, names: str, seeds: str) -> list[tuple[str, int]]:
+    """(baseline, seed) pairs, defaulting to every run trained on ``robot``."""
+    names = names or TRAINED[robot][0]
+    seeds = seeds or TRAINED[robot][1]
+    return [(name, int(seed)) for seed in seeds.split(",") for name in names.split(",")]
+
+
 @app.local_entrypoint()
 def tracks(
-    names: str = "nodr,default,wide,privileged",
-    seeds: str = "0,1,2,3,4",
+    names: str = "",
+    seeds: str = "",
     agents: str = "",
     out: str = "results",
     robot: str = "go1",
 ):
     """Score baselines and seeds (or ``agents``, e.g. zero,random) on the tracks."""
     prefix, results = _robot(robot, out)
-    jobs = [
-        (f"ppo_{name}_seed{seed}", "ppo", prefix + name, int(seed))
-        for seed in seeds.split(",")
-        for name in names.split(",")
-        if name
-    ] + [(agent, agent, f"{prefix}default", 0) for agent in agents.split(",") if agent]
+    if agents:
+        jobs = [(agent, agent, f"{prefix}default", 0) for agent in agents.split(",")]
+    else:
+        jobs = [
+            (f"ppo_{name}_seed{seed}", "ppo", prefix + name, seed)
+            for name, seed in _runs(robot, names, seeds)
+        ]
     for start in range(0, len(jobs), 8):
         batch = jobs[start : start + 8]
         calls = [evaluate_tracks.spawn(prefix + job[0], *job[1:]) for job in batch]
@@ -308,14 +323,14 @@ def tracks(
 
 @app.local_entrypoint()
 def scores(
-    names: str = "nodr,default,wide,privileged,recurrent",
-    seeds: str = "0,1,2,3,4",
+    names: str = "",
+    seeds: str = "",
     out: str = "results",
     robot: str = "go1",
 ):
     """Score already trained baselines and seeds on the ladder, eight at a time."""
     prefix, results = _robot(robot, out)
-    jobs = [(name, int(seed)) for seed in seeds.split(",") for name in names.split(",")]
+    jobs = _runs(robot, names, seeds)
     for start in range(0, len(jobs), 8):
         batch = jobs[start : start + 8]
         calls = [

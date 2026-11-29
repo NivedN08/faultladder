@@ -95,7 +95,11 @@ def check(results: str | Path) -> tuple[dict[str, Any], str]:
             raise ValueError(f"no ppo_{name}_seed* runs under {results}")
     default = runs["default"][0]
     again = load(results / f"ppo_default_seed{default['train_seed']}_rescore")
-    if again["checkpoint"] != default["checkpoint"]:
+    # Reports written before the digest existed are compared by path.
+    key = "checkpoint"
+    if default.get("checkpoint_sha256") and again.get("checkpoint_sha256"):
+        key = "checkpoint_sha256"
+    if again[key] != default[key]:
         raise ValueError(
             "the rescore is of a different checkpoint than the default run"
         )
