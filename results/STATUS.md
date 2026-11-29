@@ -60,3 +60,5 @@
   jobs report only their last attempt, so the dashboard figure is higher.
 - Next step: Phase 6 release (videos, reviews, tag `v1.0.0` with the seed 0
   default checkpoint attached, fresh-clone reproduction).
+- Release decision: Go1 is the validated benchmark; G1 ships as an experimental
+  second robot (the README says so).
