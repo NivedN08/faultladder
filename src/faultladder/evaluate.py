@@ -251,6 +251,10 @@ def evaluate(
         raise ValueError(f"no ladder cell matches {only}")
     start = time.perf_counter()
     env, wrapped = make_env(num_envs, device, seed, task)
+    # Hashed before the policy is loaded, so the digest names the file scored.
+    digest = None
+    if agent == "ppo" and checkpoint and Path(checkpoint).is_file():
+        digest = hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest()
     policy = make_policy(agent, wrapped, checkpoint, device, seed, task)
     twist_cfg = env.cfg.commands["twist"]
     assert isinstance(twist_cfg, UniformVelocityCommandCfg)
@@ -286,11 +290,7 @@ def evaluate(
         "agent": agent,
         "baseline": baseline or agent,
         "checkpoint": str(checkpoint) if checkpoint else None,
-        "checkpoint_sha256": (
-            hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest()
-            if checkpoint
-            else None
-        ),
+        "checkpoint_sha256": digest,
         "seed": seed,
         "episodes_per_cell": num_envs,
         "episode_seconds": episode_seconds,
