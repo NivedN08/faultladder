@@ -282,7 +282,12 @@ def _runs(robot: str, names: str, seeds: str) -> list[tuple[str, int]]:
     """(baseline, seed) pairs, defaulting to every run trained on ``robot``."""
     names = names or TRAINED[robot][0]
     seeds = seeds or TRAINED[robot][1]
-    return [(name, int(seed)) for seed in seeds.split(",") for name in names.split(",")]
+    return [
+        (name, int(seed))
+        for seed in seeds.split(",")
+        for name in names.split(",")
+        if name and seed
+    ]
 
 
 @app.local_entrypoint()
@@ -296,7 +301,7 @@ def tracks(
     """Score baselines and seeds (or ``agents``, e.g. zero,random) on the tracks."""
     prefix, results = _robot(robot, out)
     if agents:
-        jobs = [(agent, agent, f"{prefix}default", 0) for agent in agents.split(",")]
+        jobs = [(a, a, f"{prefix}default", 0) for a in agents.split(",") if a]
     else:
         jobs = [
             (f"ppo_{name}_seed{seed}", "ppo", prefix + name, seed)
