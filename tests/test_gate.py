@@ -137,3 +137,21 @@ def test_leaderboard_ranks_by_score_and_reports_seed_statistics(tmp_path):
     assert rows[0].startswith("| PPO wide | 3 | 0.700 ± 0.000 |")
     assert report.index("PPO default") < report.index("PPO no randomisation")
     assert "| Zero agent | 1 | 0.000 |" in report
+
+
+def test_gate_compares_uploaded_checkpoints_by_digest(tmp_path):
+    root = _results(tmp_path, [1.0, 0.9, 0.8, 0.5, 0.3])
+    for name, digest in (
+        ("ppo_default_seed0", "a"),
+        ("ppo_default_seed0_rescore", "a"),
+    ):
+        path = root / name / "ladder.json"
+        report = json.loads(path.read_text())
+        report["checkpoint"] = f"/runs/eval/{name}/model.pt"
+        report["checkpoint_sha256"] = digest
+        path.write_text(json.dumps(report))
+    check(root)
+    report["checkpoint_sha256"] = "b"
+    path.write_text(json.dumps(report))
+    with pytest.raises(ValueError):
+        check(root)

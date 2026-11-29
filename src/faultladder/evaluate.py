@@ -5,6 +5,7 @@
 """
 
 import argparse
+import hashlib
 import json
 import time
 from collections.abc import Callable
@@ -285,6 +286,11 @@ def evaluate(
         "agent": agent,
         "baseline": baseline or agent,
         "checkpoint": str(checkpoint) if checkpoint else None,
+        "checkpoint_sha256": (
+            hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest()
+            if checkpoint
+            else None
+        ),
         "seed": seed,
         "episodes_per_cell": num_envs,
         "episode_seconds": episode_seconds,
