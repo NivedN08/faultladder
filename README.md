@@ -5,9 +5,12 @@ any way its author likes, then scored on a frozen ladder of motor faults and
 dynamics shifts it was not tuned on. The result is one number, with a per-axis
 breakdown, that can be compared across papers.
 
-FaultLadder runs on the Unitree Go1 quadruped and the Unitree G1 humanoid in
+FaultLadder runs on the Unitree Go1 quadruped in
 [MuJoCo Warp](https://github.com/google-deepmind/mujoco_warp) through
-[mjlab](https://github.com/mujocolab/mjlab). Baselines are PPO from
+[mjlab](https://github.com/mujocolab/mjlab). The Go1 ladder passes all six
+validity gates and is the benchmark. The same ladder also runs on the Unitree G1
+humanoid as an experimental second robot: it fails one gate there, so treat G1
+scores as a transfer result (see [Limitations](#limitations)). Baselines are PPO from
 [rsl_rl](https://github.com/leggedrobotics/rsl_rl).
 
 ## What it measures
@@ -87,7 +90,7 @@ Mean over training seeds ± the half-width of the 95% confidence interval. The
 full tables, with every axis, are generated from the saved runs:
 [Go1](results/leaderboard.md), [G1](results/g1/leaderboard.md).
 
-| Policy | What it trains on | Go1 (5 seeds) | G1 (3 seeds) |
+| Policy | What it trains on | Go1 (5 seeds) | G1, experimental (3 seeds) |
 | --- | --- | --- | --- |
 | PPO privileged | Wide, and the policy is told the fault parameters | 0.874 ± 0.010 | 0.808 ± 0.001 |
 | PPO wide, recurrent | Wide, with an LSTM policy | 0.868 ± 0.008 | not run |
