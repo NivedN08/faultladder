@@ -14,6 +14,7 @@ BASELINES = {
     "nodr": "PPO no randomisation",
     "default": "PPO default",
     "wide": "PPO wide",
+    "single": "PPO wide, one axis at a time",
     "privileged": "PPO privileged",
     "recurrent": "PPO wide, recurrent",
 }

@@ -36,6 +36,16 @@ def payload_body(asset: Entity) -> int:
     return int(asset.indexing.root_body_id)
 
 
+# One-axis-at-a-time training: environment i is only ever perturbed on axis
+# group i % len(GROUPS).
+GROUPS = ("motor", "payload", "friction", "latency", "push")
+
+
+def in_group(ids: torch.Tensor, group: str) -> torch.Tensor:
+    """Mask of the environments in ``ids`` that belong to ``group``."""
+    return ids % len(GROUPS) == GROUPS.index(group)
+
+
 def _env_ids(env: ManagerBasedRlEnv, env_ids: torch.Tensor | None) -> torch.Tensor:
     if env_ids is None:
         return torch.arange(env.num_envs, device=env.device)
@@ -177,6 +187,36 @@ def payload(
     model.body_iquat[ids, trunk] = quat_from_matrix(vectors)
 
 
+@requires_model_fields(
+    "body_mass",
+    "body_ipos",
+    "body_inertia",
+    "body_iquat",
+    recompute=RecomputeLevel.set_const,
+)
+def single_payload(
+    env: ManagerBasedRlEnv,
+    env_ids: torch.Tensor | None,
+    mass_fraction: tuple[float, float],
+    max_offset: float = 0.1,
+    com_range: dict[int, tuple[float, float]] | None = None,
+) -> None:
+    """:func:`payload` for the payload group; the rest keep only ``com_range``."""
+    ids = _env_ids(env, env_ids)
+    loaded = in_group(ids, "payload")
+    if loaded.any():
+        payload(env, ids[loaded], mass_fraction, max_offset, com_range)
+    if (~loaded).any():
+        payload(env, ids[~loaded], (0.0, 0.0), max_offset, com_range)
+
+
+@requires_model_fields("geom_friction")
+def single_friction(env: ManagerBasedRlEnv, env_ids: torch.Tensor | None) -> None:
+    """Restore the model's foot friction outside the friction group."""
+    ids = _env_ids(env, env_ids)
+    foot_friction(env, ids[~in_group(ids, "friction")], None)
+
+
 @requires_model_fields("geom_friction")
 def foot_friction(
     env: ManagerBasedRlEnv, env_ids: torch.Tensor | None, coefficient: float | None
@@ -229,8 +269,12 @@ def train_faults(
     motor_prob: float,
     min_strength: float,
     max_latency_steps: float,
+    single: bool = False,
 ) -> None:
     """Training randomisation: a weak motor and a command delay per episode.
+
+    ``single`` limits the weak motor to the motor group of environments and
+    the delay to the latency group.
 
     With probability ``motor_prob`` one of the robot's motors gets a strength
     drawn from ``[min_strength, 1]``; the delay is 0 to ``max_latency_steps``
@@ -239,7 +283,8 @@ def train_faults(
     ids = _env_ids(env, env_ids)
     motor_strength(env, ids, None, 1.0)
     asset: Entity = env.scene[ROBOT]
-    faulty = ids[torch.rand(len(ids), device=env.device) < motor_prob]
+    candidates = ids[in_group(ids, "motor")] if single else ids
+    faulty = candidates[torch.rand(len(candidates), device=env.device) < motor_prob]
     every = asset.indexing.ctrl_ids
     ctrl = every[torch.randint(len(every), (len(faulty),), device=env.device)]
     strength = min_strength + torch.rand(len(faulty), device=env.device) * (
@@ -247,7 +292,10 @@ def train_faults(
     )
     _weaken(env, faulty, ctrl, strength)
     max_lag = round(max_latency_steps * env.cfg.decimation)
-    _set_lags(env, ids, torch.randint(max_lag + 1, (len(ids),), device=env.device))
+    lags = torch.randint(max_lag + 1, (len(ids),), device=env.device)
+    if single:
+        lags[~in_group(ids, "latency")] = 0
+    _set_lags(env, ids, lags)
 
 
 def fault_parameters(env: ManagerBasedRlEnv) -> torch.Tensor:
@@ -311,8 +359,12 @@ def heading_frame_push(
     env: ManagerBasedRlEnv,
     env_ids: torch.Tensor | None,
     velocity_range: dict[str, tuple[float, float]],
+    group_y: float | None = None,
 ) -> None:
     """mjlab's velocity push with x and y along the robot's heading and side.
+
+    ``group_y`` draws the sideways kick of the push group from
+    ``(-group_y, group_y)`` instead of the ``y`` range.
 
     mjlab's ``push_by_setting_velocity`` draws x and y in the world frame, so
     a turned robot is kicked sideways by a mix of both ranges. Here ``y`` is
@@ -324,6 +376,9 @@ def heading_frame_push(
     for column, axis in enumerate(PUSH_AXES):
         low, high = velocity_range.get(axis, (0.0, 0.0))
         kick[:, column] = low + torch.rand(len(ids), device=env.device) * (high - low)
+    if group_y is not None:
+        wide = (torch.rand(len(ids), device=env.device) * 2 - 1) * group_y
+        kick[:, 1] = torch.where(in_group(ids, "push"), wide, kick[:, 1])
     kick[:, :3] = quat_apply_yaw(asset.data.root_link_quat_w[ids], kick[:, :3])
     velocity = asset.data.root_link_vel_w[ids] + kick
     asset.write_root_link_velocity_to_sim(velocity, env_ids=ids)
