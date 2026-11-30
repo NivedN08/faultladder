@@ -95,6 +95,7 @@ full tables, with every axis, are generated from the saved runs:
 | PPO privileged | Wide, and the policy is told the fault parameters | 0.874 ± 0.010 | 0.808 ± 0.001 |
 | PPO wide, recurrent | Wide, with an LSTM policy | 0.868 ± 0.008 | not run |
 | PPO wide | Every axis randomised up to level 3 | 0.846 ± 0.017 | 0.689 ± 0.038 |
+| PPO wide, one axis at a time | Wide's ranges, one axis per episode | 0.836 ± 0.009 | not run |
 | PPO default | mjlab's task as shipped | 0.719 ± 0.017 | 0.561 ± 0.026 |
 | PPO no randomisation | No randomisation | 0.667 ± 0.017 | 0.000 ± 0.000 |
 | Zero agent, random agent | Nothing | 0.000 | 0.000 |
@@ -103,28 +104,39 @@ Go1 policies train for 1,320 iterations and G1 policies for 5,000.
 
 ## Compound and onset tracks
 
-Two further tracks are scored on the Go1 ([results/tracks.md](results/tracks.md)).
+Two further tracks are scored on the Go1 ([results/tracks.md](results/tracks.md))
+and on the G1 ([results/g1/tracks.md](results/g1/tracks.md)).
 
 The compound track perturbs two axes at once, at levels 2 and 3, for the 18
 axis pairs that do not combine two motor faults. Each result is compared with
 the success predicted from the same policy's single-axis cells if the two
-perturbations hurt independently. Every baseline does worse than predicted, and
-the shortfall grows as the policy gets less robust:
+perturbations hurt independently. Every baseline does worse than predicted. On
+the Go1:
 
 | Policy | Compound | Predicted | Shortfall |
 | --- | --- | --- | --- |
 | PPO wide, recurrent | 0.976 | 0.999 | 0.023 |
 | PPO privileged | 0.974 | 0.998 | 0.024 |
 | PPO wide | 0.940 | 0.985 | 0.046 |
+| PPO wide, one axis at a time | 0.913 | 0.995 | 0.082 |
 | PPO default | 0.689 | 0.787 | 0.098 |
 | PPO no randomisation | 0.589 | 0.774 | 0.185 |
 
-So single-axis scores overstate robustness to combined perturbations, most for
-the weakest policies. Pushes combined with latency, payload or a weak calf
-motor are the worst pairs.
+So single-axis scores overstate robustness to combined perturbations. Pushes
+combined with latency, payload or a weak calf motor are the worst pairs.
 
-The onset track starts a motor fault 5 s into the episode. For every baseline
-the score is within 0.01 of the same fault present from the start, so the
+The one-axis-at-a-time baseline is a control for this. It trains on the same
+ranges as wide, but each episode is perturbed on one axis only. Its single-axis
+cells predict a higher compound score than wide's (0.995 against 0.985), yet it
+scores lower on the compound track (0.913 against 0.940), with a shortfall of
+0.082 ± 0.012 against 0.046 ± 0.007. Training on combined perturbations is what
+narrows the shortfall, and single-axis scores do not show the difference.
+
+On the G1 the shortfall is 0.083 for privileged, 0.059 for wide and 0.111 for
+default (three seeds), so it does not simply grow as the policy gets weaker.
+
+The onset track starts a motor fault 5 s into the episode. For every baseline,
+on both robots, the score is within 0.012 of the same fault present from the start, so the
 ladder's static faults stand in for sudden ones on this task.
 
 ## Validity gates
@@ -161,7 +173,7 @@ upward, and below that only the recurrent and privileged policies swap.
   default policy (0.77 at level 2, 0.01 at level 3).
 - A motor fault weakens one joint's gains and torque limit. Locked joints,
   sensor faults and intermittent faults are not covered.
-- The G1 has three seeds per baseline and no compound, onset or recurrent
+- The G1 has three seeds per baseline and no recurrent or one-axis-at-a-time
   results.
 - Baselines are PPO only, with one iteration budget per robot.
 
@@ -178,6 +190,12 @@ set of stated checks that the benchmark itself must pass.
 
 [Robust-Gymnasium](https://github.com/SafeRL-Lab/Robust-Gymnasium) perturbs
 observations, actions and dynamics, mostly on standard Gymnasium models.
+
+[LIBERO-CTRL](https://arxiv.org/abs/2609.15940) asks whether compound robustness
+can be inferred from single-axis tests for vision-language-action manipulation
+policies, pairing initial states across conditions. The compound track here asks
+the same question for legged locomotion under actuator and dynamics faults, and
+adds a training-side control.
 
 Papers on fault-tolerant locomotion commonly test mid-episode and simultaneous
 faults, each with its own protocol. The compound and onset tracks here are a
