@@ -15,7 +15,18 @@ BASELINES = {
     "default": "PPO default",
     "wide": "PPO wide",
     "privileged": "PPO privileged",
+    "recurrent": "PPO wide, recurrent",
 }
+ROBOTS = {"go1": "Unitree Go1", "g1": "Unitree G1"}
+
+
+def robot_label(report: dict[str, Any]) -> str:
+    """The robot a run was scored on; runs from before the G1 are Go1 runs."""
+    return ROBOTS[report.get("robot", "go1")]
+
+
+# The baselines the gates are defined on; the others only join the leaderboard.
+GATE_BASELINES = ("nodr", "default", "wide", "privileged")
 COMMANDS = {
     "G1": "uv run modal run modal_app.py::baselines",
     "G2": "uv run modal run modal_app.py::ladder --agent zero (and --agent random)",
@@ -79,12 +90,16 @@ def check(results: str | Path) -> tuple[dict[str, Any], str]:
     """
     results = Path(results)
     runs = load_baselines(results)
-    for name, reports in runs.items():
-        if not reports:
+    for name in GATE_BASELINES:
+        if not runs[name]:
             raise ValueError(f"no ppo_{name}_seed* runs under {results}")
     default = runs["default"][0]
     again = load(results / f"ppo_default_seed{default['train_seed']}_rescore")
-    if again["checkpoint"] != default["checkpoint"]:
+    # Reports written before the digest existed are compared by path.
+    key = "checkpoint"
+    if default.get("checkpoint_sha256") and again.get("checkpoint_sha256"):
+        key = "checkpoint_sha256"
+    if again[key] != default[key]:
         raise ValueError(
             "the rescore is of a different checkpoint than the default run"
         )
@@ -115,7 +130,8 @@ def check(results: str | Path) -> tuple[dict[str, Any], str]:
     lines = [
         "# FaultLadder validity gates",
         "",
-        f"Ladder {default['ladder']}, {default['episodes_per_cell']} episodes per "
+        f"{robot_label(default)}, ladder {default['ladder']}, "
+        f"{default['episodes_per_cell']} episodes per "
         f"cell. G1, G4 and G6 use the default policy of training seed "
         f"{default['train_seed']}; G3 and G5 use training seeds {seeds}. "
         "The seed spread in G3 is the larger of the two baselines' standard "

@@ -126,7 +126,7 @@ def benchmark_l40s(iterations: int = 300, num_envs: int = NUM_ENVS) -> dict:
     return _benchmark("L40S", iterations, num_envs)
 
 
-@app.function(gpu=TRAIN_GPUS, timeout=120 * MINUTES, volumes={RUNS: volume}, **_job)
+@app.function(gpu=TRAIN_GPUS, timeout=240 * MINUTES, volumes={RUNS: volume}, **_job)
 def train(
     task: str = BASE_TASK,
     seed: int = 0,
@@ -157,13 +157,17 @@ def render(
     checkpoint: str = "",
     task: str = BASE_TASK,
     seconds: float = 20.0,
+    cell: str = "",
 ) -> str:
-    """Save a video of a checkpoint (default: the newest) next to the run."""
+    """Save a video of a checkpoint (default: the newest) next to the run.
+
+    ``cell`` (e.g. ``push/3``) applies a ladder cell; pass an evaluation task.
+    """
     from faultladder import baseline
 
     log_dir = Path(RUNS) / run
     path = log_dir / checkpoint if checkpoint else baseline.checkpoints(log_dir)[0]
-    video = baseline.render(task, path, log_dir / "videos", seconds)
+    video = baseline.render(task, path, log_dir / "videos", seconds, cell=cell)
     volume.commit()
     on_volume = str(video.relative_to(RUNS))
     print(f"video on the {VOLUME_NAME} volume: {on_volume}")
@@ -181,20 +185,25 @@ def evaluate(
     eval_seed: int = 0,
     num_envs: int = 0,
     only: str = "",
+    weights: bytes = b"",
 ) -> dict:
     """Score an agent on the ladder; writes ``eval/<name>/ladder.json``.
 
     A PPO agent is the newest checkpoint of ``baseline`` trained with ``seed``
-    unless ``run`` (a directory on the volume) or ``checkpoint`` say otherwise.
+    unless ``run`` (a directory on the volume), ``checkpoint`` or ``weights``
+    (the bytes of a checkpoint file) say otherwise.
     """
     from faultladder import baseline as fl_baseline
     from faultladder import evaluate as fl_evaluate
-    from faultladder.tasks import BASELINES, EVAL_TASK
+    from faultladder.tasks import BASELINES
 
     path = None
-    task = EVAL_TASK
-    if agent == "ppo":
-        task = BASELINES[baseline].eval_task
+    task = BASELINES[baseline].eval_task
+    if agent == "ppo" and weights:
+        path = Path(RUNS) / "eval" / name / "model.pt"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_bytes(weights)
+    elif agent == "ppo":
         run = run or f"{BASELINES[baseline].train_task}/seed{seed}"
         log_dir = Path(RUNS) / run
         if checkpoint:
@@ -219,6 +228,132 @@ def evaluate(
     return report
 
 
+@app.function(gpu=TRAIN_GPUS, timeout=90 * MINUTES, volumes={RUNS: volume}, **_job)
+def evaluate_tracks(
+    name: str,
+    agent: str = "ppo",
+    baseline: str = "default",
+    seed: int = 0,
+    eval_seed: int = 0,
+    num_envs: int = 0,
+) -> dict:
+    """Score an agent on the onset and compound tracks; ``eval/<name>/tracks.json``."""
+    from faultladder import baseline as fl_baseline
+    from faultladder import tracks as fl_tracks
+    from faultladder.tasks import BASELINES
+
+    path = None
+    task = BASELINES[baseline].eval_task
+    if agent == "ppo":
+        log_dir = Path(RUNS) / BASELINES[baseline].train_task / f"seed{seed}"
+        path = fl_baseline.checkpoints(log_dir)[0]
+    report = fl_tracks.evaluate(
+        agent,
+        Path(RUNS) / "eval" / name,
+        checkpoint=path,
+        num_envs=num_envs or None,
+        device="cuda:0",
+        seed=eval_seed,
+        task=task,
+        baseline=baseline if agent == "ppo" else agent,
+    )
+    report["train_seed"] = seed if agent == "ppo" else None
+    report["gpu"] = current_gpu()
+    report["cost_usd"] = report["wall_seconds"] * price_per_second(report["gpu"])
+    volume.commit()
+    return report
+
+
+def _robot(robot: str, out: str) -> tuple[str, Path]:
+    """Baseline-name prefix and local results directory of ``robot``."""
+    if robot == "go1":
+        return "", Path(out)
+    return f"{robot}_", Path(out) / robot
+
+
+# The baselines and seeds trained on each robot.
+TRAINED = {
+    "go1": ("nodr,default,wide,privileged,recurrent", "0,1,2,3,4"),
+    "g1": ("nodr,default,wide,privileged", "0,1,2"),
+}
+
+
+def _runs(robot: str, names: str, seeds: str) -> list[tuple[str, int]]:
+    """(baseline, seed) pairs, defaulting to every run trained on ``robot``."""
+    names = names or TRAINED[robot][0]
+    seeds = seeds or TRAINED[robot][1]
+    return [
+        (name, int(seed))
+        for seed in seeds.split(",")
+        for name in names.split(",")
+        if name and seed
+    ]
+
+
+@app.local_entrypoint()
+def tracks(
+    names: str = "",
+    seeds: str = "",
+    agents: str = "",
+    out: str = "results",
+    robot: str = "go1",
+):
+    """Score baselines and seeds (or ``agents``, e.g. zero,random) on the tracks."""
+    prefix, results = _robot(robot, out)
+    if agents:
+        jobs = [(a, a, f"{prefix}default", 0) for a in agents.split(",") if a]
+    else:
+        jobs = [
+            (f"ppo_{name}_seed{seed}", "ppo", prefix + name, seed)
+            for name, seed in _runs(robot, names, seeds)
+        ]
+    for start in range(0, len(jobs), 8):
+        batch = jobs[start : start + 8]
+        calls = [evaluate_tracks.spawn(prefix + job[0], *job[1:]) for job in batch]
+        for job, call in zip(batch, calls, strict=True):
+            report = call.get()
+            path = results / job[0] / "tracks.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(report, indent=2) + "\n")
+            scores = report["scores"]
+            print(
+                f"{job[0]}: onset {scores['onset']['onset']:.3f} "
+                f"(static {scores['onset']['static']:.3f}), "
+                f"compound {scores['compound']['compound']:.3f} "
+                f"(predicted {scores['compound']['predicted']:.3f}), "
+                f"${report['cost_usd']:.2f}",
+                flush=True,
+            )
+
+
+@app.local_entrypoint()
+def scores(
+    names: str = "",
+    seeds: str = "",
+    out: str = "results",
+    robot: str = "go1",
+):
+    """Score already trained baselines and seeds on the ladder, eight at a time."""
+    prefix, results = _robot(robot, out)
+    jobs = _runs(robot, names, seeds)
+    for start in range(0, len(jobs), 8):
+        batch = jobs[start : start + 8]
+        calls = [
+            evaluate.spawn(f"ppo_{prefix}{name}_seed{seed}", "ppo", prefix + name, seed)
+            for name, seed in batch
+        ]
+        for (name, seed), call in zip(batch, calls, strict=True):
+            report = call.get()
+            path = results / f"ppo_{name}_seed{seed}" / "ladder.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(report, indent=2) + "\n")
+            print(
+                f"scored {name} seed {seed}: "
+                f"{report['scores']['faultladder']:.3f} (${report['cost_usd']:.2f})",
+                flush=True,
+            )
+
+
 @app.local_entrypoint()
 def ladder(
     name: str,
@@ -231,12 +366,27 @@ def ladder(
     num_envs: int = 0,
     only: str = "",
     out: str = "results",
+    robot: str = "go1",
+    weights: str = "",
 ):
-    """Score an agent on Modal and save ``<out>/<name>/ladder.json`` locally."""
+    """Score an agent on Modal and save ``<out>/<name>/ladder.json`` locally.
+
+    ``weights`` is a checkpoint file on this machine, scored as ``baseline``.
+    """
+    prefix, results = _robot(robot, out)
     report = evaluate.remote(
-        name, agent, baseline, seed, run, checkpoint, eval_seed, num_envs, only
+        prefix + name,
+        agent,
+        prefix + baseline,
+        seed,
+        run,
+        checkpoint,
+        eval_seed,
+        num_envs,
+        only,
+        Path(weights).read_bytes() if weights else b"",
     )
-    path = Path(out) / name / "ladder.json"
+    path = results / name / "ladder.json"
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report["scores"], indent=2))
@@ -249,15 +399,18 @@ def baselines(
     seeds: str = "0,1,2",
     iterations: int = ITERATION_BUDGET,
     out: str = "results",
+    robot: str = "go1",
 ):
     """Train each baseline and seed (four jobs at a time), then score it."""
     from faultladder.tasks import BASELINES
+
+    prefix, results = _robot(robot, out)
 
     jobs = [(name, int(seed)) for seed in seeds.split(",") for name in names.split(",")]
     for start in range(0, len(jobs), 4):
         batch = jobs[start : start + 4]
         calls = [
-            train.spawn(BASELINES[name].train_task, seed, iterations)
+            train.spawn(BASELINES[prefix + name].train_task, seed, iterations)
             for name, seed in batch
         ]
         for (name, seed), call in zip(batch, calls, strict=True):
@@ -268,12 +421,12 @@ def baselines(
                 flush=True,
             )
         calls = [
-            evaluate.spawn(f"ppo_{name}_seed{seed}", "ppo", name, seed)
+            evaluate.spawn(f"ppo_{prefix}{name}_seed{seed}", "ppo", prefix + name, seed)
             for name, seed in batch
         ]
         for (name, seed), call in zip(batch, calls, strict=True):
             report = call.get()
-            path = Path(out) / f"ppo_{name}_seed{seed}" / "ladder.json"
+            path = results / f"ppo_{name}_seed{seed}" / "ladder.json"
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(json.dumps(report, indent=2) + "\n")
             print(
@@ -316,3 +469,26 @@ def bench(
     }
     Path(out).write_text(json.dumps(report, indent=2) + "\n")
     print(json.dumps(report, indent=2))
+
+
+@app.local_entrypoint()
+def videos(
+    baseline: str = "default",
+    seed: int = 0,
+    level: int = 3,
+    seconds: float = 10.0,
+    out: str = "scratch/videos",
+):
+    """Render a no-fault video and one per axis at ``level``, saved to ``out``."""
+    from faultladder.score import AXES
+    from faultladder.tasks import BASELINES
+
+    entry = BASELINES[baseline]
+    run = f"{entry.train_task}/seed{seed}"
+    cells = ["", *(f"{axis}/{level}" for axis in AXES)]
+    calls = [render.spawn(run, "", entry.eval_task, seconds, cell) for cell in cells]
+    Path(out).mkdir(parents=True, exist_ok=True)
+    for cell, call in zip(cells, calls, strict=True):
+        path = Path(out) / f"{baseline}_{cell.replace('/', '_') or 'nominal'}.mp4"
+        path.write_bytes(b"".join(volume.read_file(call.get())))
+        print(f"wrote {path}", flush=True)
