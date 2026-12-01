@@ -95,6 +95,30 @@ def build(results: str | Path) -> str:
     for pair in pairs:
         row = " | ".join(f"{interaction(n, pair):+.3f}" for n in names)
         lines.append(f"| {pair[0]} + {pair[1]} | {row} |")
+    paired = [
+        n for n in names if all("emergent" in r["scores"]["compound"] for r in runs[n])
+    ]
+    if paired:
+        lines += [
+            "",
+            "### Paired episodes",
+            "",
+            "Every cell runs the same episodes (same start state and command). "
+            "Emergent is the fraction of episodes that succeed under each fault "
+            "alone and fail under both; compensated is the fraction that fail "
+            "under at least one fault alone and succeed under both. Repeat "
+            "flips is the fraction whose outcome changes between two runs of "
+            "the same single-fault cell, the floor for the other two.",
+            "",
+            "| Policy | Seeds | Emergent | Compensated | Repeat flips |",
+            "| --- | --- | --- | --- | --- |",
+        ]
+        for name in paired:
+            stats = " | ".join(
+                _stat([r["scores"]["compound"][k] for r in runs[name]])
+                for k in ("emergent", "compensated", "repeat_flip")
+            )
+            lines.append(f"| {BASELINES[name]} | {len(runs[name])} | {stats} |")
     lines += [
         "",
         "## Onset: a motor fault that starts mid-episode",

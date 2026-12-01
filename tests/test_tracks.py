@@ -48,6 +48,40 @@ def test_compound_scores_report_the_interaction():
         score.compound_scores([], 1.0)
 
 
+def test_paired_outcomes_count_emergent_and_compensated_episodes():
+    a = torch.tensor([1, 1, 1, 0, 0, 1, 0, 1], dtype=torch.bool)
+    b = torch.tensor([1, 1, 0, 1, 0, 1, 0, 1], dtype=torch.bool)
+    both = torch.tensor([1, 0, 1, 0, 0, 0, 1, 1], dtype=torch.bool)
+    out = score.paired_outcomes(a, b, both)
+    # Episodes 0, 1, 5, 7 succeed under each fault alone; 1 and 5 then fail.
+    assert out["conjunction"] == pytest.approx(4 / 8)
+    assert out["emergent"] == pytest.approx(2 / 8)
+    # Episodes 2 and 6 fail under one fault alone and succeed under both.
+    assert out["compensated"] == pytest.approx(2 / 8)
+    assert float(both.float().mean()) == pytest.approx(
+        out["conjunction"] - out["emergent"] + out["compensated"]
+    )
+    with pytest.raises(ValueError):
+        score.paired_outcomes(a, b, both[:4])
+
+
+def test_flip_rate_is_the_fraction_of_changed_outcomes():
+    first = torch.tensor([1, 1, 0, 0], dtype=torch.bool)
+    second = torch.tensor([1, 0, 0, 1], dtype=torch.bool)
+    assert score.flip_rate(first, second) == pytest.approx(0.5)
+    assert score.flip_rate(first, first) == 0.0
+
+
+def test_compound_scores_average_paired_outcomes_only_when_every_cell_has_them():
+    cell = {"observed": 0.5, "single_a": 0.8, "single_b": 0.8}
+    paired = {**cell, "conjunction": 0.6, "emergent": 0.2, "compensated": 0.1}
+    other = {**cell, "conjunction": 0.8, "emergent": 0.4, "compensated": 0.3}
+    scores = score.compound_scores([paired, other], 1.0)
+    assert scores["emergent"] == pytest.approx(0.3)
+    assert scores["compensated"] == pytest.approx(0.2)
+    assert "emergent" not in score.compound_scores([paired, cell], 1.0)
+
+
 def test_compound_pairs_skip_two_motor_axes():
     pairs = tracks.compound_pairs()
     assert len(pairs) == 18
@@ -140,6 +174,12 @@ def test_evaluate_writes_tracks_json(tmp_path):
     assert len(report["compound_cells"]) == 36
     assert report["scores"]["onset"]["onset"] == 0.0
     assert report["scores"]["compound"]["compound"] == 0.0
+    # The zero agent fails every episode, so nothing can emerge or flip.
+    assert report["scores"]["compound"]["emergent"] == 0.0
+    assert report["scores"]["compound"]["repeat_flip"] == 0.0
+    assert {"emergent", "compensated", "conjunction"} <= set(
+        report["compound_cells"][0]
+    )
 
 
 def test_report_ranks_by_compound_and_refuses_mixed_protocols(tmp_path):
@@ -150,6 +190,7 @@ def test_report_ranks_by_compound_and_refuses_mixed_protocols(tmp_path):
     report = tracks_report.build(tmp_path)
     assert "| PPO wide | 1 | 0.000 | 0.000 | 0.000 |" in report
     assert "| motor_hip + payload | +0.000 | +0.000 |" in report
+    assert "### Paired episodes" in report
     path = tmp_path / "ppo_nodr_seed0" / "tracks.json"
     path.write_text(path.read_text().replace('"tracks": "v1"', '"tracks": "v0"'))
     with pytest.raises(ValueError):
