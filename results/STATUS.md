@@ -62,3 +62,18 @@
   default checkpoint attached, fresh-clone reproduction).
 - Release decision: Go1 is the validated benchmark; G1 ships as an experimental
   second robot (the README says so).
+
+## After release (2026-11-29)
+
+- `v1.0.0` is published from `main` with `ppo_default_seed0.pt` attached. A
+  fresh clone scored it 0.6968 against the recorded 0.6969.
+- G1 compound and onset tracks: `results/g1/tracks.md`. The compound shortfall
+  is present for every trained G1 policy but is not ordered by robustness.
+- New Go1 baseline `single` (wide's ranges, one axis per episode), five seeds:
+  0.836 on the ladder; compound shortfall 0.082 against wide's 0.046
+  (`results/tracks.md`).
+- Prior work: LIBERO-CTRL (arXiv 2609.15940) measures compound against
+  single-axis robustness for manipulation policies; only its abstract was read.
+- Spend this round: about $16 at list prices.
+- Next step: decide on a non-PPO baseline; G1 one-axis-at-a-time control;
+  per-episode pairing of single and compound cells.
