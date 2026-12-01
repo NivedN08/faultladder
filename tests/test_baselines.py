@@ -201,3 +201,34 @@ def test_recurrent_baseline_trains_and_is_scored_with_its_memory(tmp_path):
     assert long_memory.abs().sum() > 0
     # A new episode starts from an empty memory, not the last episode's.
     assert not torch.allclose(one_step, long_memory)
+
+
+def test_single_perturbs_each_environment_on_one_axis_only():
+    env = _env(BASELINES["single"].train_task, 40)
+    env.reset()
+    ids = torch.arange(40)
+    parameters = events.fault_parameters(env).cpu()
+    strengths = parameters[:, :12]
+    payload, _, friction, latency = parameters[:, 12:].T
+    weak = (strengths < 0.999).any(dim=1)
+    assert weak[events.in_group(ids, "motor")].all()
+    assert not weak[~events.in_group(ids, "motor")].any()
+    assert payload[events.in_group(ids, "payload")].max() > 0.05
+    assert payload[~events.in_group(ids, "payload")].abs().max() < 1e-6
+    nominal = friction[~events.in_group(ids, "friction")]
+    assert (nominal == nominal[0]).all()
+    assert (friction[events.in_group(ids, "friction")] != nominal[0]).any()
+    assert latency[events.in_group(ids, "latency")].max() > 0
+    assert latency[~events.in_group(ids, "latency")].max() == 0
+    cfg = load_env_cfg(BASELINES["single"].train_task)
+    push = cfg.events["push_robot"]
+    base_y = max(map(abs, push.params["velocity_range"]["y"]))
+    robot = env.scene["robot"]
+    before = robot.data.root_link_vel_w.clone()
+    events.heading_frame_push(env, None, **push.params)
+    env.sim.forward()
+    kick = (robot.data.root_link_vel_w - before)[:, :2].norm(dim=1).cpu()
+    limit = (base_y**2 + max(map(abs, push.params["velocity_range"]["x"])) ** 2) ** 0.5
+    assert kick[~events.in_group(ids, "push")].max() <= limit + 1e-4
+    assert push.params["group_y"] == 1.0
+    env.close()

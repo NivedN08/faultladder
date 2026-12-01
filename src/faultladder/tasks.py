@@ -162,9 +162,16 @@ def no_randomisation_env_cfg(
 
 
 def wide_randomisation_env_cfg(
-    play: bool = False, privileged: bool = False, robot: str = "go1"
+    play: bool = False,
+    privileged: bool = False,
+    robot: str = "go1",
+    single: bool = False,
 ) -> ManagerBasedRlEnvCfg:
     """The base task with randomisation widened to level 3 of every axis.
+
+    ``single`` perturbs each environment on one axis group only
+    (``events.GROUPS``), with the same ranges, so that no episode ever
+    combines two ladder axes.
 
     Friction needs no change: the base tasks already draw from 0.3 up, and
     level 3 is 0.3. ``privileged`` also shows the policy the fault parameters.
@@ -179,7 +186,8 @@ def wide_randomisation_env_cfg(
         mode="reset",
         func=events.train_faults,
         params={
-            "motor_prob": 0.5,
+            "motor_prob": 1.0 if single else 0.5,
+            "single": single,
             "min_strength": min(top[f"motor_{kind}"] for kind in events.MOTOR_TYPES),
             "max_latency_steps": top["latency"],
         },
@@ -189,7 +197,7 @@ def wide_randomisation_env_cfg(
     base_com = cfg.events.pop("base_com")
     cfg.events["wide_payload"] = EventTermCfg(
         mode="startup",
-        func=events.payload,
+        func=events.single_payload if single else events.payload,
         params={
             "mass_fraction": (0.0, top["payload"]),
             "max_offset": spec["payload_max_offset"],
@@ -199,12 +207,17 @@ def wide_randomisation_env_cfg(
     if "push_robot" in cfg.events:  # The play setup has no pushes.
         push = cfg.events["push_robot"]
         push.func = events.heading_frame_push
-        push.params = {
-            "velocity_range": {
-                **push.params["velocity_range"],
-                "y": (-top["push"], top["push"]),
+        base_range = push.params["velocity_range"]
+        if single:
+            push.params = {"velocity_range": base_range, "group_y": top["push"]}
+        else:
+            push.params = {
+                "velocity_range": {**base_range, "y": (-top["push"], top["push"])}
             }
-        }
+    if single:
+        cfg.events["single_friction"] = EventTermCfg(
+            mode="startup", func=events.single_friction
+        )
     if privileged:
         _add_fault_observation(cfg)
     return cfg
@@ -268,6 +281,9 @@ for _robot in ROBOTS:
             _register("Default", _robot, _default_env_cfg), _eval, _robot
         ),
         f"{_prefix}wide": Baseline(_register("Wide", _robot, _wide), _eval, _robot),
+        f"{_prefix}single": Baseline(
+            _register("Single", _robot, _wide, single=True), _eval, _robot
+        ),
         f"{_prefix}privileged": Baseline(
             _register("Privileged", _robot, _wide, privileged=True),
             _eval_privileged,
