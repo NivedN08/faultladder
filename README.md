@@ -95,7 +95,7 @@ full tables, with every axis, are generated from the saved runs:
 | PPO privileged | Wide, and the policy is told the fault parameters | 0.874 ± 0.010 | 0.808 ± 0.001 |
 | PPO wide, recurrent | Wide, with an LSTM policy | 0.868 ± 0.008 | not run |
 | PPO wide | Every axis randomised up to level 3 | 0.846 ± 0.017 | 0.689 ± 0.038 |
-| PPO wide, one axis at a time | Wide's ranges, one axis per episode | 0.836 ± 0.009 | not run |
+| PPO wide, one axis at a time | Wide's ranges, one axis per episode | 0.836 ± 0.009 | 0.713 ± 0.004 |
 | PPO default | mjlab's task as shipped | 0.719 ± 0.017 | 0.561 ± 0.026 |
 | PPO no randomisation | No randomisation | 0.667 ± 0.017 | 0.000 ± 0.000 |
 | Zero agent, random agent | Nothing | 0.000 | 0.000 |
@@ -117,23 +117,46 @@ the Go1:
 | --- | --- | --- | --- |
 | PPO wide, recurrent | 0.976 | 0.999 | 0.023 |
 | PPO privileged | 0.974 | 0.998 | 0.024 |
-| PPO wide | 0.940 | 0.985 | 0.046 |
-| PPO wide, one axis at a time | 0.913 | 0.995 | 0.082 |
-| PPO default | 0.689 | 0.787 | 0.098 |
-| PPO no randomisation | 0.589 | 0.774 | 0.185 |
+| PPO wide | 0.940 | 0.986 | 0.046 |
+| PPO wide, one axis at a time | 0.914 | 0.995 | 0.082 |
+| PPO default | 0.689 | 0.787 | 0.099 |
+| PPO no randomisation | 0.590 | 0.774 | 0.184 |
 
 So single-axis scores overstate robustness to combined perturbations. Pushes
 combined with latency, payload or a weak calf motor are the worst pairs.
 
 The one-axis-at-a-time baseline is a control for this. It trains on the same
 ranges as wide, but each episode is perturbed on one axis only. Its single-axis
-cells predict a higher compound score than wide's (0.995 against 0.985), yet it
-scores lower on the compound track (0.913 against 0.940), with a shortfall of
+cells predict a higher compound score than wide's (0.995 against 0.986), yet it
+scores lower on the compound track (0.914 against 0.940), with a shortfall of
 0.082 ± 0.012 against 0.046 ± 0.007. Training on combined perturbations is what
 narrows the shortfall, and single-axis scores do not show the difference.
 
-On the G1 the shortfall is 0.083 for privileged, 0.059 for wide and 0.111 for
-default (three seeds), so it does not simply grow as the policy gets weaker.
+The control gives the same result on the G1 (three seeds). There the
+one-axis-at-a-time policy scores higher than wide on the ladder (0.713 ± 0.004
+against 0.689 ± 0.038) and equal on the compound track (0.709 against 0.704),
+so its shortfall is about twice wide's: 0.126 ± 0.010 against 0.059 ± 0.024.
+The other G1 shortfalls are 0.082 for privileged and 0.111 for default, so the
+shortfall does not simply grow as the policy gets weaker.
+
+Every cell of the track runs the same episodes (same start state and command),
+so outcomes can be compared episode by episode. Emergent failures are episodes
+that succeed under each fault alone and fail under both; compensated successes
+fail under at least one fault alone and succeed under both. Repeat flips, the
+share of episodes whose outcome changes when a single-fault cell is simply run
+twice, is the noise floor (the simulator is not deterministic).
+
+| Policy | Go1 emergent | Go1 compensated | Go1 repeat flips | G1 emergent | G1 compensated | G1 repeat flips |
+| --- | --- | --- | --- | --- | --- | --- |
+| PPO privileged | 0.025 | 0.001 | 0.000 | 0.096 | 0.013 | 0.012 |
+| PPO wide | 0.051 | 0.006 | 0.003 | 0.103 | 0.043 | 0.011 |
+| PPO wide, one axis at a time | 0.083 | 0.002 | 0.000 | 0.148 | 0.022 | 0.016 |
+| PPO default | 0.114 | 0.015 | 0.008 | 0.150 | 0.036 | 0.046 |
+
+On the Go1 the shortfall is almost entirely emergent failures, far above the
+noise floor, with next to no compensation. On the G1 the aggregate shortfall
+hides some cancellation: wide loses 0.103 of its episodes to emergent failures
+and gains 0.043 back.
 
 The onset track starts a motor fault 5 s into the episode. For every baseline,
 on both robots, the score is within 0.012 of the same fault present from the start, so the
@@ -173,8 +196,7 @@ upward, and below that only the recurrent and privileged policies swap.
   default policy (0.77 at level 2, 0.01 at level 3).
 - A motor fault weakens one joint's gains and torque limit. Locked joints,
   sensor faults and intermittent faults are not covered.
-- The G1 has three seeds per baseline and no recurrent or one-axis-at-a-time
-  results.
+- The G1 has three seeds per baseline and no recurrent results.
 - Baselines are PPO only, with one iteration budget per robot.
 
 ## Related work

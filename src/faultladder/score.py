@@ -206,6 +206,38 @@ def compound_prediction(single_a: float, single_b: float, nominal: float) -> flo
     return min(single_a, single_b, single_a * single_b / nominal)
 
 
+def paired_outcomes(
+    single_a: torch.Tensor, single_b: torch.Tensor, both: torch.Tensor
+) -> dict[str, float]:
+    """Compare the same episodes under each fault alone and under both.
+
+    The three masks hold one success per episode, in the same order.
+    ``emergent`` is the fraction that succeed under each fault alone and fail
+    under both; ``compensated`` is the fraction that fail under at least one
+    fault alone and succeed under both. ``conjunction`` is the fraction that
+    succeed under each fault alone, so the success under both equals
+    ``conjunction - emergent + compensated``.
+    """
+    if not single_a.shape == single_b.shape == both.shape:
+        raise ValueError("the three masks must cover the same episodes")
+    conjunction = single_a.bool() & single_b.bool()
+    return {
+        "conjunction": float(conjunction.float().mean()),
+        "emergent": float((conjunction & ~both.bool()).float().mean()),
+        "compensated": float((~conjunction & both.bool()).float().mean()),
+    }
+
+
+def flip_rate(first: torch.Tensor, second: torch.Tensor) -> float:
+    """Fraction of episodes whose outcome differs between two runs of a cell."""
+    if first.shape != second.shape:
+        raise ValueError("the two masks must cover the same episodes")
+    return float((first.bool() ^ second.bool()).float().mean())
+
+
+PAIRED_KEYS = ("conjunction", "emergent", "compensated")
+
+
 def compound_scores(pairs: list[dict[str, float]], nominal: float) -> dict[str, float]:
     """Compound track: two axes perturbed together.
 
@@ -220,11 +252,15 @@ def compound_scores(pairs: list[dict[str, float]], nominal: float) -> dict[str, 
     predicted = _mean(
         [compound_prediction(p["single_a"], p["single_b"], nominal) for p in pairs]
     )
-    return {
+    scores = {
         "compound": observed,
         "predicted": predicted,
         "interaction": observed - predicted,
     }
+    # Cells scored before episodes were paired carry no paired outcomes.
+    if all(key in p for p in pairs for key in PAIRED_KEYS):
+        scores |= {key: _mean([p[key] for p in pairs]) for key in PAIRED_KEYS}
+    return scores
 
 
 def interval(values: list[float]) -> float:
