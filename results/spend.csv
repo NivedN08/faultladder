@@ -25,3 +25,4 @@ date,phase,job,gpu,seconds,cost_usd,note
 2026-11-29,6,single-axis baseline x5 seeds: train + ladder + tracks,A10,,5.93,in-job cost summed
 2026-12-01,6,G1 single-axis baseline x3 seeds: train + ladder + tracks,A10,,11.43,in-job cost summed
 2026-12-01,6,paired-episode tracks rescore: Go1 x30 and G1 x9,A10,,22.90,in-job cost summed
+2026-12-02,6,ONNX export of the release checkpoint scored on the ladder,A10,736,0.29,in-job cost
