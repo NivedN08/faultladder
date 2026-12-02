@@ -58,12 +58,15 @@ uv run modal run modal_app.py::ladder --name mine --weights ppo_default_seed0.pt
 
 The last command prints the scores and writes `results/mine/ladder.json`. The
 released checkpoint is the seed 0 default baseline, which scores 0.697. To score
-your own policy, pass its rsl_rl checkpoint as `--weights`; it must use the
+your own policy, pass its rsl_rl checkpoint as `--weights`, or a policy
+exported to ONNX with `--agent onnx --weights policy.onnx`; it must use the
 observations and actions of mjlab's `Mjlab-Velocity-Flat-Unitree-Go1` task
 (add `--robot g1` for `Mjlab-Velocity-Flat-Unitree-G1`).
 
 A checkpoint is a PyTorch pickle file and can run code when loaded, so only
-score checkpoints from a source you trust.
+score checkpoints from a source you trust. An ONNX file is data and has no
+such risk. To put a policy on the leaderboard, see
+[docs/submitting.md](docs/submitting.md).
 
 On a machine with its own GPU, without Modal:
 
