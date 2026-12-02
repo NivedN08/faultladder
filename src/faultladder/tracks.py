@@ -10,12 +10,14 @@ Compound: two ladder axes are perturbed together.
 import argparse
 import json
 import time
+from collections.abc import Callable
 from importlib.metadata import version
 from itertools import combinations
 from pathlib import Path
 from typing import Any
 
 import torch
+from mjlab.envs import ManagerBasedRlEnv
 from mjlab.tasks.velocity.mdp import UniformVelocityCommandCfg
 
 from faultladder import ladder, score
@@ -44,25 +46,30 @@ def compound_pairs() -> list[tuple[str, str]]:
     ]
 
 
-def evaluate(
+Run = Callable[..., dict[str, Any]]
+
+
+def session(
     agent: str,
-    out_dir: str | Path,
-    checkpoint: str | Path | None = None,
-    num_envs: int | None = None,
-    device: str = "cuda:0",
-    seed: int = 0,
-    task: str = EVAL_TASK,
-    baseline: str | None = None,
-    episode_seconds: float | None = None,
-) -> dict[str, Any]:
-    """Run both tracks and write ``tracks.json``."""
-    robot = TASK_ROBOT[task]
-    spec = ladder.load(robot)
+    checkpoint: str | Path | None,
+    num_envs: int | None,
+    device: str,
+    seed: int,
+    task: str,
+    episode_seconds: float | None,
+) -> tuple[ManagerBasedRlEnv, Run, float]:
+    """One environment and policy to score many conditions on the same episodes.
+
+    Returns the environment, ``run(cells, scored, onset=0.0)`` and the factor
+    by which ``episode_seconds`` shortens the ladder's episode. Every ``run``
+    starts from the same states and commands, so episode i is comparable
+    across conditions; its result carries the per-episode ``success`` mask.
+    """
+    spec = ladder.load(TASK_ROBOT[task])
     num_envs = int(num_envs or spec["episodes"])
     full = float(spec["episode_seconds"])
     episode_seconds = float(episode_seconds or full)
     scale = episode_seconds / full
-    start = time.perf_counter()
     env, wrapped = make_env(num_envs, device, seed, task)
     policy = make_policy(agent, wrapped, checkpoint, device, seed, task)
     twist_cfg = env.cfg.commands["twist"]
@@ -87,14 +94,36 @@ def evaluate(
                 onset * scale,
                 masks,
             )
-        # Each run starts from the same states and commands, so episode i is
-        # comparable across cells.
         result["success"] = masks.pop()
         name = "+".join(cell.name for cell in cells)
         print(
             f"{name:>24}  onset {onset:.0f}s  score {result['score']:.3f}", flush=True
         )
         return result
+
+    return env, run, scale
+
+
+def evaluate(
+    agent: str,
+    out_dir: str | Path,
+    checkpoint: str | Path | None = None,
+    num_envs: int | None = None,
+    device: str = "cuda:0",
+    seed: int = 0,
+    task: str = EVAL_TASK,
+    baseline: str | None = None,
+    episode_seconds: float | None = None,
+) -> dict[str, Any]:
+    """Run both tracks and write ``tracks.json``."""
+    robot = TASK_ROBOT[task]
+    spec = ladder.load(robot)
+    start = time.perf_counter()
+    env, run, scale = session(
+        agent, checkpoint, num_envs, device, seed, task, episode_seconds
+    )
+    num_envs = env.num_envs
+    episode_seconds = float(spec["episode_seconds"]) * scale
 
     levels = range(1, score.NUM_LEVELS + 1)
     onset_cells = []

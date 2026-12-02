@@ -195,6 +195,9 @@ def onset_scores(
     }
 
 
+PAIRED_KEYS = ("conjunction", "emergent", "compensated")
+
+
 def compound_prediction(single_a: float, single_b: float, nominal: float) -> float:
     """Success expected under two faults if they hurt independently.
 
@@ -218,13 +221,52 @@ def paired_outcomes(
     succeed under each fault alone, so the success under both equals
     ``conjunction - emergent + compensated``.
     """
-    if not single_a.shape == single_b.shape == both.shape:
-        raise ValueError("the three masks must cover the same episodes")
-    conjunction = single_a.bool() & single_b.bool()
+    out = stack_outcomes([single_a, single_b], both)
+    return {key: out[key] for key in PAIRED_KEYS}
+
+
+def stack_prediction(singles: list[float], nominal: float) -> float:
+    """Success expected under several faults if they hurt independently.
+
+    Each fault keeps a fraction ``single / nominal`` of the nominal successes
+    and independent faults keep the product of the fractions (Bliss
+    independence). With two faults this is ``compound_prediction``.
+    """
+    if not singles:
+        raise ValueError("no single-fault scores")
+    if nominal <= 0.0:
+        return 0.0
+    kept = nominal
+    for single in singles:
+        kept *= single / nominal
+    return min(*singles, kept)
+
+
+def stack_outcomes(
+    parts: list[torch.Tensor], together: torch.Tensor
+) -> dict[str, float]:
+    """Compare the same episodes under each of ``parts`` and under all at once.
+
+    ``parts`` are success masks of the conditions a stacked condition is built
+    from: its single faults, or the fault pairs inside it. ``conjunction`` is
+    the fraction of episodes that succeed under every part, ``emergent`` the
+    fraction that do and still fail ``together``, ``compensated`` the fraction
+    that fail a part and succeed ``together``, and ``agreement`` the fraction
+    whose ``together`` outcome equals the conjunction.
+    """
+    if not parts:
+        raise ValueError("no parts")
+    if any(part.shape != together.shape for part in parts):
+        raise ValueError("the masks must cover the same episodes")
+    conjunction = torch.ones_like(together, dtype=torch.bool)
+    for part in parts:
+        conjunction &= part.bool()
+    both = together.bool()
     return {
         "conjunction": float(conjunction.float().mean()),
-        "emergent": float((conjunction & ~both.bool()).float().mean()),
-        "compensated": float((~conjunction & both.bool()).float().mean()),
+        "emergent": float((conjunction & ~both).float().mean()),
+        "compensated": float((~conjunction & both).float().mean()),
+        "agreement": float((conjunction == both).float().mean()),
     }
 
 
@@ -233,9 +275,6 @@ def flip_rate(first: torch.Tensor, second: torch.Tensor) -> float:
     if first.shape != second.shape:
         raise ValueError("the two masks must cover the same episodes")
     return float((first.bool() ^ second.bool()).float().mean())
-
-
-PAIRED_KEYS = ("conjunction", "emergent", "compensated")
 
 
 def compound_scores(pairs: list[dict[str, float]], nominal: float) -> dict[str, float]:
