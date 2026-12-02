@@ -7,7 +7,7 @@ import argparse
 from pathlib import Path
 from typing import Any
 
-from faultladder import score
+from faultladder import score, submit
 from faultladder.gate import BASELINES, load, load_baselines, robot_label
 
 
@@ -18,8 +18,12 @@ def _stat(values: list[float]) -> str:
     return f"{mean:.3f} ± {score.interval(values):.3f}"
 
 
-def build(results: str | Path) -> str:
-    """The leaderboard as Markdown: mean ± 95% confidence interval across seeds."""
+def build(results: str | Path, submissions: str | Path | None = None) -> str:
+    """The leaderboard as Markdown: mean ± 95% confidence interval across seeds.
+
+    Valid submissions for the same robot under ``submissions`` are ranked with
+    the baselines.
+    """
     results = Path(results)
     rows: list[tuple[str, list[dict[str, Any]]]] = [
         (label, runs)
@@ -33,6 +37,9 @@ def build(results: str | Path) -> str:
     ]
     if not rows:
         raise ValueError(f"no ladder runs under {results}")
+    robot = rows[0][1][0].get("robot", "go1")
+    if submissions is not None:
+        rows += submit.load_all(submissions, robot)
     rows.sort(
         key=lambda row: -sum(r["scores"]["faultladder"] for r in row[1]) / len(row[1])
     )
@@ -76,8 +83,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results", default="results")
     parser.add_argument("--out", default="results/leaderboard.md")
+    parser.add_argument("--submissions", default="submissions")
     args = parser.parse_args()
-    report = build(args.results)
+    submissions = args.submissions if Path(args.submissions).is_dir() else None
+    report = build(args.results, submissions)
     Path(args.out).write_text(report)
     print(report)
 
