@@ -77,3 +77,21 @@
 - Spend this round: about $16 at list prices.
 - Next step: decide on a non-PPO baseline; G1 one-axis-at-a-time control;
   per-episode pairing of single and compound cells.
+
+## G1 control and paired episodes (2026-12-01)
+
+- G1 baseline `single` (one axis per episode), three seeds, 5,000 iterations:
+  0.713 on the ladder against wide's 0.689; compound shortfall 0.126 against
+  wide's 0.059 (`results/g1/tracks.md`). The Go1 control result holds on the G1.
+- The compound track now runs the same episodes in every cell and reports
+  emergent failures, compensated successes and a repeat-flip noise floor
+  (`score.paired_outcomes`). The track definition and version are unchanged.
+  Every Go1 policy and the trained G1 policies were rescored with it; the G1
+  no-randomisation tracks were not, so that row has no paired numbers.
+- Go1 shortfalls are almost all emergent failures (wide 0.051, one axis at a
+  time 0.083, repeat flips at most 0.014). On the G1 compensation is larger
+  (wide: 0.103 emergent, 0.043 compensated).
+- Non-PPO baseline: not done. rsl-rl 5.4.2 ships PPO only, so it needs a new
+  training library and its own tuning; decide before starting.
+- Spend this round: about $34 at list prices.
+- Next step: paper draft; non-PPO baseline if wanted; full read of LIBERO-CTRL.

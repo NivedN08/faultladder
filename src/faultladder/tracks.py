@@ -71,6 +71,8 @@ def evaluate(
         num_envs, seed, twist_cfg.ranges, spec["min_command_speed"]
     ).to(device)
 
+    masks: list[torch.Tensor] = []
+
     def run(cells: tuple[Cell, ...], scored: float, onset: float = 0.0) -> dict:
         with torch.inference_mode():
             result = run_episodes(
@@ -83,7 +85,11 @@ def evaluate(
                 episode_seconds,
                 scored * scale,
                 onset * scale,
+                masks,
             )
+        # Each run starts from the same states and commands, so episode i is
+        # comparable across cells.
+        result["success"] = masks.pop()
         name = "+".join(cell.name for cell in cells)
         print(
             f"{name:>24}  onset {onset:.0f}s  score {result['score']:.3f}", flush=True
@@ -95,13 +101,11 @@ def evaluate(
     for axis in score.MOTOR_AXES:
         for level in levels:
             cell = ladder.cell(axis, level, robot)
+            static = run((cell,), ONSET_SCORED_SECONDS)
+            late = run((cell,), ONSET_SCORED_SECONDS, ONSET_SECONDS)
+            del static["success"], late["success"]
             onset_cells.append(
-                {
-                    "axis": axis,
-                    "level": level,
-                    "static": run((cell,), ONSET_SCORED_SECONDS),
-                    "onset": run((cell,), ONSET_SCORED_SECONDS, ONSET_SECONDS),
-                }
+                {"axis": axis, "level": level, "static": static, "onset": late}
             )
     onset = score.onset_scores(
         *(
@@ -120,6 +124,16 @@ def evaluate(
         for axis in score.AXES
         for level in COMPOUND_LEVELS
     }
+    # A second run of every single cell: how often an episode's outcome
+    # changes with nothing changed, the floor for the paired outcomes.
+    flips = [
+        score.flip_rate(
+            first["success"],
+            run((ladder.cell(axis, level, robot),), scored)["success"],
+        )
+        for (axis, level), first in singles.items()
+    ]
+    repeat_flip = sum(flips) / len(flips)
     compound_cells = []
     for level in COMPOUND_LEVELS:
         for a, b in compound_pairs():
@@ -140,9 +154,15 @@ def evaluate(
                         single_a, single_b, nominal["score"]
                     ),
                     "fall_rate": result["fall_rate"],
+                    **score.paired_outcomes(
+                        singles[a, level]["success"],
+                        singles[b, level]["success"],
+                        result["success"],
+                    ),
                 }
             )
     compound = score.compound_scores(compound_cells, nominal["score"])
+    compound["repeat_flip"] = repeat_flip
     env.close()
     report = {
         "tracks": TRACKS_VERSION,

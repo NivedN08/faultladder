@@ -100,11 +100,13 @@ def run_episodes(
     episode_seconds: float,
     scored_seconds: float,
     onset_seconds: float = 0.0,
+    masks: list[torch.Tensor] | None = None,
 ) -> dict[str, Any]:
     """Run one episode per environment under ``cells`` together and score it.
 
     With ``onset_seconds`` the robot starts healthy and the cells (motor axes
-    only) take effect that many seconds into the episode.
+    only) take effect that many seconds into the episode. The success of each
+    episode, in environment order, is appended to ``masks`` when given.
 
     Call inside ``torch.inference_mode()``: mjlab's buffers become inference
     tensors on the first step and cannot be reset outside it afterwards.
@@ -154,6 +156,8 @@ def run_episodes(
     lin_err /= steps - first_scored
     ang_err /= steps - first_scored
     success = score.episode_success(fell, lin_err, ang_err)
+    if masks is not None:
+        masks.append(success.clone())
     upright = ~fell
     return {
         "score": score.cell_score(success),
