@@ -1,0 +1,10 @@
+{
+  "name": "Short name shown on the leaderboard",
+  "authors": "Names or a group",
+  "method": "One or two sentences: algorithm, architecture, training budget",
+  "training": "What the policy saw in training: which ladder axes, up to which level, alone or combined",
+  "policy_format": "onnx",
+  "code_url": "",
+  "policy_url": "",
+  "contact": ""
+}

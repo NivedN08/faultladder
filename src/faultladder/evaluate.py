@@ -25,7 +25,7 @@ from faultladder import events, ladder, score
 from faultladder.ladder import Cell
 from faultladder.tasks import EVAL_TASK, TASK_ROBOT
 
-AGENTS = ("ppo", "zero", "random")
+AGENTS = ("ppo", "onnx", "zero", "random")
 Policy = Callable[[Any], torch.Tensor]
 
 
@@ -78,6 +78,13 @@ def make_policy(
             torch.rand(num_envs, num_actions, device=device, generator=generator) * 2
             - 1
         )
+    if agent == "onnx":
+        from faultladder import onnx_policy
+
+        if checkpoint is None or not Path(checkpoint).is_file():
+            raise FileNotFoundError(f"policy file not found: {checkpoint}")
+        num_obs = wrapped.get_observations()[onnx_policy.OBS_GROUP].shape[1]
+        return onnx_policy.load(checkpoint, num_obs, num_actions, device)
     if agent != "ppo":
         raise ValueError(f"agent must be one of {AGENTS}, got {agent!r}")
     if checkpoint is None or not Path(checkpoint).is_file():
@@ -257,7 +264,7 @@ def evaluate(
     env, wrapped = make_env(num_envs, device, seed, task)
     # Hashed before the policy is loaded, so the digest names the file scored.
     digest = None
-    if agent == "ppo" and checkpoint and Path(checkpoint).is_file():
+    if agent in ("ppo", "onnx") and checkpoint and Path(checkpoint).is_file():
         digest = hashlib.sha256(Path(checkpoint).read_bytes()).hexdigest()
     policy = make_policy(agent, wrapped, checkpoint, device, seed, task)
     twist_cfg = env.cfg.commands["twist"]

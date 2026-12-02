@@ -27,6 +27,9 @@ reacher = [
     "gymnasium==1.4.0",
     "stable-baselines3==2.9.2",
 ]
+submit = [
+    "onnxruntime>=1.20",
+]
 
 [dependency-groups]
 dev = [
