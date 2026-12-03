@@ -1,0 +1,1015 @@
+{
+  "tracks": "v1",
+  "ladder": "v1",
+  "robot": "g1",
+  "task": "FaultLadder-Eval-Unitree-G1",
+  "agent": "ppo",
+  "baseline": "g1_single",
+  "checkpoint": "/runs/FaultLadder-Single-Unitree-G1/seed4/model_4999.pt",
+  "seed": 0,
+  "episodes_per_cell": 4096,
+  "episode_seconds": 10.0,
+  "onset_seconds": 5.0,
+  "onset_scored_seconds": 4.0,
+  "compound_levels": [
+    2,
+    3
+  ],
+  "tolerances": {
+    "lin": 0.25,
+    "ang": 0.5
+  },
+  "device": "cuda:0",
+  "versions": {
+    "mjlab": "1.6.0",
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0"
+  },
+  "wall_seconds": 2149.728579017,
+  "scores": {
+    "onset": {
+      "onset": 0.715185546875,
+      "static": 0.7046223958333333,
+      "gap": -0.010563151041666718,
+      "axes": {
+        "motor_hip": {
+          "static": 0.624658203125,
+          "onset": 0.629931640625
+        },
+        "motor_thigh": {
+          "static": 0.599609375,
+          "onset": 0.617724609375
+        },
+        "motor_calf": {
+          "static": 0.889599609375,
+          "onset": 0.897900390625
+        }
+      }
+    },
+    "compound": {
+      "compound": 0.7131483289930556,
+      "predicted": 0.8354490912622876,
+      "interaction": -0.12230076226923203,
+      "conjunction": 0.8362291124131944,
+      "emergent": 0.1446872287326389,
+      "compensated": 0.0216064453125,
+      "repeat_flip": 0.02587890625
+    }
+  },
+  "nominal": 1.0,
+  "onset_cells": [
+    {
+      "axis": "motor_hip",
+      "level": 1,
+      "static": {
+        "score": 1.0,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.720947265625,
+          "0.75": 0.9990234375,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.11103850603103638,
+        "mean_ang_err": 0.15996739268302917
+      },
+      "onset": {
+        "score": 1.0,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.7197265625,
+          "0.75": 0.998046875,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.11086168885231018,
+        "mean_ang_err": 0.16003507375717163
+      }
+    },
+    {
+      "axis": "motor_hip",
+      "level": 2,
+      "static": {
+        "score": 0.986083984375,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.491943359375,
+          "0.75": 0.935791015625,
+          "1": 0.986083984375,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.12639550864696503,
+        "mean_ang_err": 0.20114493370056152
+      },
+      "onset": {
+        "score": 0.98876953125,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.489990234375,
+          "0.75": 0.935791015625,
+          "1": 0.98876953125,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.12553387880325317,
+        "mean_ang_err": 0.20107963681221008
+      }
+    },
+    {
+      "axis": "motor_hip",
+      "level": 3,
+      "static": {
+        "score": 0.8818359375,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.148193359375,
+          "0.75": 0.5966796875,
+          "1": 0.8818359375,
+          "1.5": 0.985107421875,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.1672830581665039,
+        "mean_ang_err": 0.29269012808799744
+      },
+      "onset": {
+        "score": 0.880126953125,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.166259765625,
+          "0.75": 0.607177734375,
+          "1": 0.880126953125,
+          "1.5": 0.988037109375,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.16480986773967743,
+        "mean_ang_err": 0.29078829288482666
+      }
+    },
+    {
+      "axis": "motor_hip",
+      "level": 4,
+      "static": {
+        "score": 0.24560546875,
+        "fall_rate": 0.18994140625,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.000244140625,
+          "0.75": 0.0380859375,
+          "1": 0.24560546875,
+          "1.5": 0.669189453125,
+          "2": 0.78759765625
+        },
+        "mean_lin_err": 0.26417526602745056,
+        "mean_ang_err": 0.48010149598121643
+      },
+      "onset": {
+        "score": 0.26953125,
+        "fall_rate": 0.141357421875,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.000244140625,
+          "0.75": 0.04638671875,
+          "1": 0.26953125,
+          "1.5": 0.729248046875,
+          "2": 0.83740234375
+        },
+        "mean_lin_err": 0.26058048009872437,
+        "mean_ang_err": 0.4762996435165405
+      }
+    },
+    {
+      "axis": "motor_hip",
+      "level": 5,
+      "static": {
+        "score": 0.009765625,
+        "fall_rate": 0.7333984375,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.0,
+          "0.75": 0.000244140625,
+          "1": 0.009765625,
+          "1.5": 0.0654296875,
+          "2": 0.108154296875
+        },
+        "mean_lin_err": 0.5636961460113525,
+        "mean_ang_err": 0.5829402208328247
+      },
+      "onset": {
+        "score": 0.01123046875,
+        "fall_rate": 0.71240234375,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.0,
+          "0.75": 0.000244140625,
+          "1": 0.01123046875,
+          "1.5": 0.0830078125,
+          "2": 0.145263671875
+        },
+        "mean_lin_err": 0.5047677159309387,
+        "mean_ang_err": 0.5958988666534424
+      }
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 1,
+      "static": {
+        "score": 1.0,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.78369140625,
+          "0.75": 0.99951171875,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.1085803359746933,
+        "mean_ang_err": 0.15141712129116058
+      },
+      "onset": {
+        "score": 1.0,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.793212890625,
+          "0.75": 0.999755859375,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.1084393858909607,
+        "mean_ang_err": 0.15113110840320587
+      }
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 2,
+      "static": {
+        "score": 1.0,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.64013671875,
+          "0.75": 0.994140625,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.11810015141963959,
+        "mean_ang_err": 0.158929243683815
+      },
+      "onset": {
+        "score": 1.0,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.641357421875,
+          "0.75": 0.993408203125,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.11790762841701508,
+        "mean_ang_err": 0.15871955454349518
+      }
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 3,
+      "static": {
+        "score": 0.98046875,
+        "fall_rate": 0.00439453125,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.1904296875,
+          "0.75": 0.74072265625,
+          "1": 0.98046875,
+          "1.5": 0.995361328125,
+          "2": 0.995361328125
+        },
+        "mean_lin_err": 0.1611757129430771,
+        "mean_ang_err": 0.2027314156293869
+      },
+      "onset": {
+        "score": 0.985107421875,
+        "fall_rate": 0.00048828125,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.1865234375,
+          "0.75": 0.75146484375,
+          "1": 0.985107421875,
+          "1.5": 0.99951171875,
+          "2": 0.99951171875
+        },
+        "mean_lin_err": 0.16040702164173126,
+        "mean_ang_err": 0.20184189081192017
+      }
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 4,
+      "static": {
+        "score": 0.017578125,
+        "fall_rate": 0.8916015625,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.0,
+          "0.75": 0.001220703125,
+          "1": 0.017578125,
+          "1.5": 0.05810546875,
+          "2": 0.092529296875
+        },
+        "mean_lin_err": 0.37119758129119873,
+        "mean_ang_err": 0.42336398363113403
+      },
+      "onset": {
+        "score": 0.103515625,
+        "fall_rate": 0.703369140625,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.0,
+          "0.75": 0.01123046875,
+          "1": 0.103515625,
+          "1.5": 0.205078125,
+          "2": 0.26220703125
+        },
+        "mean_lin_err": 0.3281843960285187,
+        "mean_ang_err": 0.4311348497867584
+      }
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 5,
+      "static": {
+        "score": 0.0,
+        "fall_rate": 1.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.0,
+          "0.75": 0.0,
+          "1": 0.0,
+          "1.5": 0.0,
+          "2": 0.0
+        },
+        "mean_lin_err": null,
+        "mean_ang_err": null
+      },
+      "onset": {
+        "score": 0.0,
+        "fall_rate": 0.99951171875,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.0,
+          "0.75": 0.0,
+          "1": 0.0,
+          "1.5": 0.0,
+          "2": 0.000244140625
+        },
+        "mean_lin_err": 0.5637580752372742,
+        "mean_ang_err": 0.8745380640029907
+      }
+    },
+    {
+      "axis": "motor_calf",
+      "level": 1,
+      "static": {
+        "score": 1.0,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.76171875,
+          "0.75": 0.999755859375,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.1093563511967659,
+        "mean_ang_err": 0.15114206075668335
+      },
+      "onset": {
+        "score": 1.0,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.76318359375,
+          "0.75": 0.99951171875,
+          "1": 1.0,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.10942543298006058,
+        "mean_ang_err": 0.15143324434757233
+      }
+    },
+    {
+      "axis": "motor_calf",
+      "level": 2,
+      "static": {
+        "score": 0.99853515625,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.68603515625,
+          "0.75": 0.97802734375,
+          "1": 0.99853515625,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.11564873903989792,
+        "mean_ang_err": 0.15467828512191772
+      },
+      "onset": {
+        "score": 0.9990234375,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.6826171875,
+          "0.75": 0.979248046875,
+          "1": 0.9990234375,
+          "1.5": 1.0,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.11558413505554199,
+        "mean_ang_err": 0.1546335071325302
+      }
+    },
+    {
+      "axis": "motor_calf",
+      "level": 3,
+      "static": {
+        "score": 0.95166015625,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.5546875,
+          "0.75": 0.905517578125,
+          "1": 0.95166015625,
+          "1.5": 0.99560546875,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.13235945999622345,
+        "mean_ang_err": 0.16383230686187744
+      },
+      "onset": {
+        "score": 0.957763671875,
+        "fall_rate": 0.0,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.55859375,
+          "0.75": 0.90771484375,
+          "1": 0.957763671875,
+          "1.5": 0.996337890625,
+          "2": 1.0
+        },
+        "mean_lin_err": 0.13118575513362885,
+        "mean_ang_err": 0.1630772352218628
+      }
+    },
+    {
+      "axis": "motor_calf",
+      "level": 4,
+      "static": {
+        "score": 0.80615234375,
+        "fall_rate": 0.111328125,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.428466796875,
+          "0.75": 0.7451171875,
+          "1": 0.80615234375,
+          "1.5": 0.855224609375,
+          "2": 0.878173828125
+        },
+        "mean_lin_err": 0.15116377174854279,
+        "mean_ang_err": 0.1706462800502777
+      },
+      "onset": {
+        "score": 0.8134765625,
+        "fall_rate": 0.08984375,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.43408203125,
+          "0.75": 0.7568359375,
+          "1": 0.8134765625,
+          "1.5": 0.874755859375,
+          "2": 0.9013671875
+        },
+        "mean_lin_err": 0.15259964764118195,
+        "mean_ang_err": 0.17322978377342224
+      }
+    },
+    {
+      "axis": "motor_calf",
+      "level": 5,
+      "static": {
+        "score": 0.691650390625,
+        "fall_rate": 0.253662109375,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.3515625,
+          "0.75": 0.65283203125,
+          "1": 0.691650390625,
+          "1.5": 0.716796875,
+          "2": 0.7294921875
+        },
+        "mean_lin_err": 0.1543639600276947,
+        "mean_ang_err": 0.1802421659231186
+      },
+      "onset": {
+        "score": 0.71923828125,
+        "fall_rate": 0.208251953125,
+        "episodes": 4096,
+        "by_tolerance": {
+          "0.5": 0.363525390625,
+          "0.75": 0.67724609375,
+          "1": 0.71923828125,
+          "1.5": 0.74853515625,
+          "2": 0.763916015625
+        },
+        "mean_lin_err": 0.16167055070400238,
+        "mean_ang_err": 0.18649376928806305
+      }
+    }
+  ],
+  "compound_cells": [
+    {
+      "a": "motor_hip",
+      "b": "payload",
+      "level": 2,
+      "observed": 0.97216796875,
+      "single_a": 0.98779296875,
+      "single_b": 1.0,
+      "predicted": 0.98779296875,
+      "fall_rate": 0.0,
+      "conjunction": 0.98779296875,
+      "emergent": 0.017578125,
+      "compensated": 0.001953125
+    },
+    {
+      "a": "motor_hip",
+      "b": "friction",
+      "level": 2,
+      "observed": 0.986572265625,
+      "single_a": 0.98779296875,
+      "single_b": 1.0,
+      "predicted": 0.98779296875,
+      "fall_rate": 0.0,
+      "conjunction": 0.98779296875,
+      "emergent": 0.001708984375,
+      "compensated": 0.00048828125
+    },
+    {
+      "a": "motor_hip",
+      "b": "latency",
+      "level": 2,
+      "observed": 0.98095703125,
+      "single_a": 0.98779296875,
+      "single_b": 1.0,
+      "predicted": 0.98779296875,
+      "fall_rate": 0.000244140625,
+      "conjunction": 0.98779296875,
+      "emergent": 0.00830078125,
+      "compensated": 0.00146484375
+    },
+    {
+      "a": "motor_hip",
+      "b": "push",
+      "level": 2,
+      "observed": 0.722900390625,
+      "single_a": 0.98779296875,
+      "single_b": 0.907958984375,
+      "predicted": 0.8968755006790161,
+      "fall_rate": 0.000244140625,
+      "conjunction": 0.89697265625,
+      "emergent": 0.225341796875,
+      "compensated": 0.05126953125
+    },
+    {
+      "a": "motor_thigh",
+      "b": "payload",
+      "level": 2,
+      "observed": 0.99951171875,
+      "single_a": 1.0,
+      "single_b": 1.0,
+      "predicted": 1.0,
+      "fall_rate": 0.000244140625,
+      "conjunction": 1.0,
+      "emergent": 0.00048828125,
+      "compensated": 0.0
+    },
+    {
+      "a": "motor_thigh",
+      "b": "friction",
+      "level": 2,
+      "observed": 1.0,
+      "single_a": 1.0,
+      "single_b": 1.0,
+      "predicted": 1.0,
+      "fall_rate": 0.0,
+      "conjunction": 1.0,
+      "emergent": 0.0,
+      "compensated": 0.0
+    },
+    {
+      "a": "motor_thigh",
+      "b": "latency",
+      "level": 2,
+      "observed": 0.999267578125,
+      "single_a": 1.0,
+      "single_b": 1.0,
+      "predicted": 1.0,
+      "fall_rate": 0.000732421875,
+      "conjunction": 1.0,
+      "emergent": 0.000732421875,
+      "compensated": 0.0
+    },
+    {
+      "a": "motor_thigh",
+      "b": "push",
+      "level": 2,
+      "observed": 0.842041015625,
+      "single_a": 1.0,
+      "single_b": 0.907958984375,
+      "predicted": 0.907958984375,
+      "fall_rate": 0.0,
+      "conjunction": 0.907958984375,
+      "emergent": 0.122314453125,
+      "compensated": 0.056396484375
+    },
+    {
+      "a": "motor_calf",
+      "b": "payload",
+      "level": 2,
+      "observed": 0.9912109375,
+      "single_a": 0.998291015625,
+      "single_b": 1.0,
+      "predicted": 0.998291015625,
+      "fall_rate": 0.0,
+      "conjunction": 0.998291015625,
+      "emergent": 0.007568359375,
+      "compensated": 0.00048828125
+    },
+    {
+      "a": "motor_calf",
+      "b": "friction",
+      "level": 2,
+      "observed": 0.999267578125,
+      "single_a": 0.998291015625,
+      "single_b": 1.0,
+      "predicted": 0.998291015625,
+      "fall_rate": 0.0,
+      "conjunction": 0.998291015625,
+      "emergent": 0.0,
+      "compensated": 0.0009765625
+    },
+    {
+      "a": "motor_calf",
+      "b": "latency",
+      "level": 2,
+      "observed": 0.997802734375,
+      "single_a": 0.998291015625,
+      "single_b": 1.0,
+      "predicted": 0.998291015625,
+      "fall_rate": 0.0,
+      "conjunction": 0.998291015625,
+      "emergent": 0.000732421875,
+      "compensated": 0.000244140625
+    },
+    {
+      "a": "motor_calf",
+      "b": "push",
+      "level": 2,
+      "observed": 0.838134765625,
+      "single_a": 0.998291015625,
+      "single_b": 0.907958984375,
+      "predicted": 0.9064072966575623,
+      "fall_rate": 0.0,
+      "conjunction": 0.90625,
+      "emergent": 0.131591796875,
+      "compensated": 0.0634765625
+    },
+    {
+      "a": "payload",
+      "b": "friction",
+      "level": 2,
+      "observed": 1.0,
+      "single_a": 1.0,
+      "single_b": 1.0,
+      "predicted": 1.0,
+      "fall_rate": 0.0,
+      "conjunction": 1.0,
+      "emergent": 0.0,
+      "compensated": 0.0
+    },
+    {
+      "a": "payload",
+      "b": "latency",
+      "level": 2,
+      "observed": 0.99951171875,
+      "single_a": 1.0,
+      "single_b": 1.0,
+      "predicted": 1.0,
+      "fall_rate": 0.000244140625,
+      "conjunction": 1.0,
+      "emergent": 0.00048828125,
+      "compensated": 0.0
+    },
+    {
+      "a": "payload",
+      "b": "push",
+      "level": 2,
+      "observed": 0.870361328125,
+      "single_a": 1.0,
+      "single_b": 0.907958984375,
+      "predicted": 0.907958984375,
+      "fall_rate": 0.0009765625,
+      "conjunction": 0.907958984375,
+      "emergent": 0.112060546875,
+      "compensated": 0.074462890625
+    },
+    {
+      "a": "friction",
+      "b": "latency",
+      "level": 2,
+      "observed": 1.0,
+      "single_a": 1.0,
+      "single_b": 1.0,
+      "predicted": 1.0,
+      "fall_rate": 0.0,
+      "conjunction": 1.0,
+      "emergent": 0.0,
+      "compensated": 0.0
+    },
+    {
+      "a": "friction",
+      "b": "push",
+      "level": 2,
+      "observed": 0.912353515625,
+      "single_a": 1.0,
+      "single_b": 0.907958984375,
+      "predicted": 0.907958984375,
+      "fall_rate": 0.001708984375,
+      "conjunction": 0.907958984375,
+      "emergent": 0.049560546875,
+      "compensated": 0.053955078125
+    },
+    {
+      "a": "latency",
+      "b": "push",
+      "level": 2,
+      "observed": 0.692626953125,
+      "single_a": 1.0,
+      "single_b": 0.907958984375,
+      "predicted": 0.907958984375,
+      "fall_rate": 0.00634765625,
+      "conjunction": 0.907958984375,
+      "emergent": 0.256591796875,
+      "compensated": 0.041259765625
+    },
+    {
+      "a": "motor_hip",
+      "b": "payload",
+      "level": 3,
+      "observed": 0.524169921875,
+      "single_a": 0.884521484375,
+      "single_b": 1.0,
+      "predicted": 0.884521484375,
+      "fall_rate": 0.20361328125,
+      "conjunction": 0.884521484375,
+      "emergent": 0.3818359375,
+      "compensated": 0.021484375
+    },
+    {
+      "a": "motor_hip",
+      "b": "friction",
+      "level": 3,
+      "observed": 0.795166015625,
+      "single_a": 0.884521484375,
+      "single_b": 1.0,
+      "predicted": 0.884521484375,
+      "fall_rate": 0.049072265625,
+      "conjunction": 0.884521484375,
+      "emergent": 0.104736328125,
+      "compensated": 0.015380859375
+    },
+    {
+      "a": "motor_hip",
+      "b": "latency",
+      "level": 3,
+      "observed": 0.496337890625,
+      "single_a": 0.884521484375,
+      "single_b": 0.910888671875,
+      "predicted": 0.8057006001472473,
+      "fall_rate": 0.047119140625,
+      "conjunction": 0.81591796875,
+      "emergent": 0.341064453125,
+      "compensated": 0.021484375
+    },
+    {
+      "a": "motor_hip",
+      "b": "push",
+      "level": 3,
+      "observed": 0.027099609375,
+      "single_a": 0.884521484375,
+      "single_b": 0.28759765625,
+      "predicted": 0.254386305809021,
+      "fall_rate": 0.012451171875,
+      "conjunction": 0.257080078125,
+      "emergent": 0.244384765625,
+      "compensated": 0.014404296875
+    },
+    {
+      "a": "motor_thigh",
+      "b": "payload",
+      "level": 3,
+      "observed": 0.239990234375,
+      "single_a": 0.984130859375,
+      "single_b": 1.0,
+      "predicted": 0.984130859375,
+      "fall_rate": 0.662841796875,
+      "conjunction": 0.984130859375,
+      "emergent": 0.74755859375,
+      "compensated": 0.00341796875
+    },
+    {
+      "a": "motor_thigh",
+      "b": "friction",
+      "level": 3,
+      "observed": 0.8720703125,
+      "single_a": 0.984130859375,
+      "single_b": 1.0,
+      "predicted": 0.984130859375,
+      "fall_rate": 0.037353515625,
+      "conjunction": 0.984130859375,
+      "emergent": 0.119140625,
+      "compensated": 0.007080078125
+    },
+    {
+      "a": "motor_thigh",
+      "b": "latency",
+      "level": 3,
+      "observed": 0.408935546875,
+      "single_a": 0.984130859375,
+      "single_b": 0.910888671875,
+      "predicted": 0.8964336514472961,
+      "fall_rate": 0.205322265625,
+      "conjunction": 0.897216796875,
+      "emergent": 0.49609375,
+      "compensated": 0.0078125
+    },
+    {
+      "a": "motor_thigh",
+      "b": "push",
+      "level": 3,
+      "observed": 0.0302734375,
+      "single_a": 0.984130859375,
+      "single_b": 0.28759765625,
+      "predicted": 0.28303372859954834,
+      "fall_rate": 0.14453125,
+      "conjunction": 0.28466796875,
+      "emergent": 0.275390625,
+      "compensated": 0.02099609375
+    },
+    {
+      "a": "motor_calf",
+      "b": "payload",
+      "level": 3,
+      "observed": 0.920654296875,
+      "single_a": 0.95263671875,
+      "single_b": 1.0,
+      "predicted": 0.95263671875,
+      "fall_rate": 0.0166015625,
+      "conjunction": 0.95263671875,
+      "emergent": 0.04150390625,
+      "compensated": 0.009521484375
+    },
+    {
+      "a": "motor_calf",
+      "b": "friction",
+      "level": 3,
+      "observed": 0.938720703125,
+      "single_a": 0.95263671875,
+      "single_b": 1.0,
+      "predicted": 0.95263671875,
+      "fall_rate": 0.0234375,
+      "conjunction": 0.95263671875,
+      "emergent": 0.018798828125,
+      "compensated": 0.0048828125
+    },
+    {
+      "a": "motor_calf",
+      "b": "latency",
+      "level": 3,
+      "observed": 0.814697265625,
+      "single_a": 0.95263671875,
+      "single_b": 0.910888671875,
+      "predicted": 0.8677459955215454,
+      "fall_rate": 0.031982421875,
+      "conjunction": 0.871826171875,
+      "emergent": 0.1005859375,
+      "compensated": 0.04345703125
+    },
+    {
+      "a": "motor_calf",
+      "b": "push",
+      "level": 3,
+      "observed": 0.1845703125,
+      "single_a": 0.95263671875,
+      "single_b": 0.28759765625,
+      "predicted": 0.27397608757019043,
+      "fall_rate": 0.007568359375,
+      "conjunction": 0.2744140625,
+      "emergent": 0.20703125,
+      "compensated": 0.1171875
+    },
+    {
+      "a": "payload",
+      "b": "friction",
+      "level": 3,
+      "observed": 0.98974609375,
+      "single_a": 1.0,
+      "single_b": 1.0,
+      "predicted": 1.0,
+      "fall_rate": 0.0068359375,
+      "conjunction": 1.0,
+      "emergent": 0.01025390625,
+      "compensated": 0.0
+    },
+    {
+      "a": "payload",
+      "b": "latency",
+      "level": 3,
+      "observed": 0.6533203125,
+      "single_a": 1.0,
+      "single_b": 0.910888671875,
+      "predicted": 0.910888671875,
+      "fall_rate": 0.124267578125,
+      "conjunction": 0.910888671875,
+      "emergent": 0.268798828125,
+      "compensated": 0.01123046875
+    },
+    {
+      "a": "payload",
+      "b": "push",
+      "level": 3,
+      "observed": 0.075439453125,
+      "single_a": 1.0,
+      "single_b": 0.28759765625,
+      "predicted": 0.28759765625,
+      "fall_rate": 0.005126953125,
+      "conjunction": 0.28759765625,
+      "emergent": 0.263427734375,
+      "compensated": 0.05126953125
+    },
+    {
+      "a": "friction",
+      "b": "latency",
+      "level": 3,
+      "observed": 0.81494140625,
+      "single_a": 1.0,
+      "single_b": 0.910888671875,
+      "predicted": 0.910888671875,
+      "fall_rate": 0.14013671875,
+      "conjunction": 0.910888671875,
+      "emergent": 0.131591796875,
+      "compensated": 0.03564453125
+    },
+    {
+      "a": "friction",
+      "b": "push",
+      "level": 3,
+      "observed": 0.077880859375,
+      "single_a": 1.0,
+      "single_b": 0.28759765625,
+      "predicted": 0.28759765625,
+      "fall_rate": 0.158203125,
+      "conjunction": 0.28759765625,
+      "emergent": 0.253173828125,
+      "compensated": 0.04345703125
+    },
+    {
+      "a": "latency",
+      "b": "push",
+      "level": 3,
+      "observed": 0.004638671875,
+      "single_a": 0.910888671875,
+      "single_b": 0.28759765625,
+      "predicted": 0.2619694471359253,
+      "fall_rate": 0.2412109375,
+      "conjunction": 0.270263671875,
+      "emergent": 0.268310546875,
+      "compensated": 0.002685546875
+    }
+  ],
+  "train_seed": 4,
+  "gpu": "L4",
+  "cost_usd": 0.6662438812089486
+}
