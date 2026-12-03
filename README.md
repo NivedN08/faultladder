@@ -165,6 +165,29 @@ The onset track starts a motor fault 5 s into the episode. For every baseline,
 on both robots, the score is within 0.012 of the same fault present from the start, so the
 ladder's static faults stand in for sudden ones on this task.
 
+## Stacked faults
+
+A further sweep ([results/stack.md](results/stack.md),
+[results/g1/stack.md](results/g1/stack.md)) perturbs up to five axes at once
+at levels 2 and 3, and every pair of axes at all five levels, on the same
+episodes throughout (three seeds per baseline).
+
+Success falls with every added fault, while the prediction from the
+single-fault cells barely moves. The Go1 wide policy succeeds in 0.995, 0.947,
+0.824, 0.640 and 0.499 of episodes under one to five faults, against a
+prediction of 0.98 or more throughout. One-axis-at-a-time training matches
+wide on single faults and falls further behind as faults stack: 0.392 against
+0.499 at five faults on the Go1, 0.095 against 0.306 on the G1.
+
+Testing pairs is not enough either. Of the Go1 privileged policy's episodes
+under five faults, 0.29 succeed under every pair of those faults and still
+fail under all five; for wide it is 0.22.
+
+```sh
+uv run modal run --detach modal_app.py::stack --names wide --seeds 0
+uv run python -m faultladder.stack_report
+```
+
 ## Validity gates
 
 A ladder version is frozen only if the benchmark passes six checks on itself.

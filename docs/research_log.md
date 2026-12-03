@@ -117,7 +117,7 @@ setup, command, result, reading, limits.
 - Reading: on Go1 the shortfall is almost entirely emergent failures, far
   above the noise. On G1 the aggregate hides cancellation.
 
-## 8. Stacked faults (started 2026-12-02)
+## 8. Stacked faults (2026-12-02)
 
 - Questions: does the shortfall grow with the number of faults and with
   severity? Do three or more faults cause failures that no pair reveals, so
@@ -131,7 +131,45 @@ setup, command, result, reading, limits.
   `single / nominal` of nominal successes, capped by the weakest single.
 - Episode-level measures: emergent and compensated against the singles, and
   against the pairs inside the set ("failures no pair shows").
-- Status: code and tests done; pilot on Go1 wide seed 0 running.
+- Pilot: Go1 wide seed 0, `uv run modal run --detach modal_app.py::stack
+  --names wide --seeds 0`, code revision aac4f38, A10, 2,962 s, $1.17. Success
+  0.996, 0.950, 0.834, 0.649, 0.504 for one to five faults.
+- Full run (2026-12-02, same revision, A10, 4,096 matched episodes per cell):
+  Go1 six baselines x seeds 0 to 2 ($22.56 with the pilot, about 50 minutes
+  each); G1 default, wide, one-axis and privileged x seeds 0 to 2 ($27.06,
+  about 105 minutes each: the G1 simulates more slowly). Five Go1 seeds were
+  cut to three to stay inside the credits. Commands: `modal_app.py::stack
+  --names ... --seeds ...` and the same with `--robot g1`. Reports:
+  `results/stack.md`, `results/g1/stack.md`.
+- Result 1, count: success falls with every added fault while the independent
+  prediction barely moves. Go1 wide: 0.995, 0.947, 0.824, 0.640, 0.499;
+  interaction -0.043, -0.160, -0.339, -0.475. G1 privileged: 0.981, 0.878,
+  0.704, 0.532, 0.392; interaction -0.082 to -0.497.
+- Result 2, training control: one-axis-at-a-time equals wide on single faults
+  and falls further behind as faults stack. Go1: 0.688 against 0.824 at three
+  faults, 0.392 against 0.499 at five. G1: 0.922 against 0.879 on single
+  faults, 0.095 against 0.306 at five.
+- Result 3, higher order: episodes that pass under every pair inside the set
+  and fail under the whole set. Go1 wide 0.080, 0.176, 0.219 at three, four,
+  five faults; Go1 privileged 0.077, 0.203, 0.290; G1 one-axis 0.082, 0.130,
+  0.196; G1 wide 0.038, 0.047, 0.054. So pairwise testing also misses
+  failures, most for the policies that pass the pairs.
+- Result 4, severity (pairs at each level): interaction is near zero at
+  levels 1 and 2, largest at level 3 or 4, and shrinks at level 5 where the
+  single faults already fail (floor effect). Go1 wide by level: 0.000, -0.003,
+  -0.083, -0.271, -0.118.
+- Consistency check: the two-fault column equals the compound track (G1 wide
+  0.703 against 0.704, one-axis 0.708 against 0.709).
+- Caveats: the weak policies (default, no randomisation) hit the floor at four
+  and five faults, so their interaction shrinks for a trivial reason; the
+  five-fault column averages only three axis sets; G1 no-randomisation is not
+  scored (it does not walk).
+- Operations note: the launch commands hold a connection for the whole batch;
+  a network change on the launching machine killed the G1 batch after eight
+  of twelve jobs were spawned. The spawned jobs finished on Modal and their
+  reports were copied from the volume (`eval/g1_ppo_<name>_seed<n>/stack.json`),
+  adding the same `train_seed`, `gpu` and `cost_usd` fields the launch command
+  adds; seed 2 was launched separately. No job was run twice.
 
 ## Prior work and what is claimed
 

@@ -26,3 +26,5 @@ date,phase,job,gpu,seconds,cost_usd,note
 2026-12-01,6,G1 single-axis baseline x3 seeds: train + ladder + tracks,A10,,11.43,in-job cost summed
 2026-12-01,6,paired-episode tracks rescore: Go1 x30 and G1 x9,A10,,22.90,in-job cost summed
 2026-12-02,6,ONNX export of the release checkpoint scored on the ladder,A10,736,0.29,in-job cost
+2026-12-02,6,stacked faults: Go1 x18 (pilot included),A10,,22.56,in-job cost summed
+2026-12-02,6,stacked faults: G1 x12,A10,,27.06,in-job cost summed
