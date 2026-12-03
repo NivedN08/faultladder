@@ -36,6 +36,7 @@ IMAGE_PACKAGES = (
     "tensorboard==2.21.0",
     "mediapy==1.2.7",
     "wandb==0.31.2",
+    "onnxruntime==1.32.0",
 )
 
 # US dollars per second, read from https://modal.com/pricing on 2026-11-21.
@@ -199,8 +200,9 @@ def evaluate(
 
     path = None
     task = BASELINES[baseline].eval_task
-    if agent == "ppo" and weights:
-        path = Path(RUNS) / "eval" / name / "model.pt"
+    if agent in ("ppo", "onnx") and weights:
+        file = "model.pt" if agent == "ppo" else "policy.onnx"
+        path = Path(RUNS) / "eval" / name / file
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_bytes(weights)
     elif agent == "ppo":
@@ -219,7 +221,7 @@ def evaluate(
         seed=eval_seed,
         only=only.split(",") if only else None,
         task=task,
-        baseline=baseline if agent == "ppo" else agent,
+        baseline=baseline if agent in ("ppo", "onnx") else agent,
     )
     report["train_seed"] = seed if agent == "ppo" else None
     report["gpu"] = current_gpu()
@@ -447,7 +449,8 @@ def ladder(
 ):
     """Score an agent on Modal and save ``<out>/<name>/ladder.json`` locally.
 
-    ``weights`` is a checkpoint file on this machine, scored as ``baseline``.
+    ``weights`` is a file on this machine, scored as ``baseline``: an rsl_rl
+    checkpoint, or with ``--agent onnx`` a policy exported to ONNX.
     """
     prefix, results = _robot(robot, out)
     report = evaluate.remote(
