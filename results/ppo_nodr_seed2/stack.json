@@ -1,0 +1,4232 @@
+{
+  "stack": "v1",
+  "ladder": "v1",
+  "robot": "go1",
+  "task": "FaultLadder-Eval-Unitree-Go1",
+  "agent": "ppo",
+  "baseline": "nodr",
+  "checkpoint": "/runs/FaultLadder-NoDR-Unitree-Go1/seed2/model_1319.pt",
+  "seed": 0,
+  "episodes_per_cell": 4096,
+  "episode_seconds": 10.0,
+  "count_levels": [
+    2,
+    3
+  ],
+  "tolerances": {
+    "lin": 0.25,
+    "ang": 0.5
+  },
+  "device": "cuda:0",
+  "versions": {
+    "mjlab": "1.6.0",
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0"
+  },
+  "wall_seconds": 3704.008426582,
+  "nominal": 1.0,
+  "scores": {
+    "by_count": {
+      "1": {
+        "observed": 0.8830392020089286
+      },
+      "2": {
+        "observed": 0.60589599609375,
+        "predicted": 0.7793452673488193,
+        "weakest": 0.8180948893229166,
+        "conjunction": 0.7880384657118056,
+        "emergent": 0.2038913302951389,
+        "compensated": 0.021748860677083332,
+        "agreement": 0.7743598090277778,
+        "interaction": -0.17344927125506926
+      },
+      "3": {
+        "observed": 0.3260109641335227,
+        "predicted": 0.6922988878412236,
+        "weakest": 0.7889903675426136,
+        "conjunction": 0.7193548029119318,
+        "emergent": 0.4050570401278409,
+        "compensated": 0.011713201349431818,
+        "agreement": 0.5832297585227273,
+        "interaction": -0.3662879237077009,
+        "pairs_conjunction": 0.3640525124289773,
+        "pairs_emergent": 0.08812921697443182,
+        "pairs_agreement": 0.8617831143465909
+      },
+      "4": {
+        "observed": 0.1335730919471154,
+        "predicted": 0.6206291246680302,
+        "weakest": 0.7737661508413461,
+        "conjunction": 0.6695368840144231,
+        "emergent": 0.5384145883413461,
+        "compensated": 0.0024507962740384615,
+        "agreement": 0.45913461538461536,
+        "interaction": -0.4870560327209148,
+        "pairs_conjunction": 0.24744591346153846,
+        "pairs_emergent": 0.1388221153846154,
+        "pairs_agreement": 0.8362285907451923
+      },
+      "5": {
+        "observed": 0.021240234375,
+        "predicted": 0.5620565035123564,
+        "weakest": 0.7682291666666666,
+        "conjunction": 0.6321614583333334,
+        "emergent": 0.6109212239583334,
+        "compensated": 0.0,
+        "agreement": 0.3890787760416667,
+        "interaction": -0.5408162691373564,
+        "pairs_conjunction": 0.176513671875,
+        "pairs_emergent": 0.1593017578125,
+        "pairs_agreement": 0.836669921875
+      }
+    },
+    "by_level": {
+      "1": {
+        "observed": 0.9958631727430556,
+        "predicted": 0.9990236030684577,
+        "weakest": 0.9991861979166666,
+        "conjunction": 0.9990234375,
+        "emergent": 0.0037841796875,
+        "compensated": 0.0006239149305555555,
+        "agreement": 0.9955919053819444,
+        "interaction": -0.0031604303254021415
+      },
+      "2": {
+        "observed": 0.8588731553819444,
+        "predicted": 0.947495871120029,
+        "weakest": 0.9600287543402778,
+        "conjunction": 0.9486355251736112,
+        "emergent": 0.10249837239583333,
+        "compensated": 0.012736002604166666,
+        "agreement": 0.884765625,
+        "interaction": -0.08862271573808456
+      },
+      "3": {
+        "observed": 0.3529188368055556,
+        "predicted": 0.6111946635776095,
+        "weakest": 0.6761610243055556,
+        "conjunction": 0.62744140625,
+        "emergent": 0.3052842881944444,
+        "compensated": 0.03076171875,
+        "agreement": 0.6639539930555556,
+        "interaction": -0.25827582677205396
+      },
+      "4": {
+        "observed": 0.07549370659722222,
+        "predicted": 0.19652444455358717,
+        "weakest": 0.2562798394097222,
+        "conjunction": 0.2135959201388889,
+        "emergent": 0.1570502387152778,
+        "compensated": 0.018948025173611112,
+        "agreement": 0.8240017361111112,
+        "interaction": -0.12103073795636494
+      },
+      "5": {
+        "observed": 0.0020887586805555555,
+        "predicted": 0.00930210616853502,
+        "weakest": 0.022922092013888888,
+        "conjunction": 0.009318033854166666,
+        "emergent": 0.008775499131944444,
+        "compensated": 0.0015462239583333333,
+        "agreement": 0.9896782769097222,
+        "interaction": -0.007213347487979464
+      }
+    }
+  },
+  "cells": [
+    {
+      "axes": [
+        "motor_hip"
+      ],
+      "level": 1,
+      "count": 1,
+      "observed": 1.0,
+      "fall_rate": 0.0
+    },
+    {
+      "axes": [
+        "motor_thigh"
+      ],
+      "level": 1,
+      "count": 1,
+      "observed": 1.0,
+      "fall_rate": 0.0
+    },
+    {
+      "axes": [
+        "motor_calf"
+      ],
+      "level": 1,
+      "count": 1,
+      "observed": 1.0,
+      "fall_rate": 0.0
+    },
+    {
+      "axes": [
+        "payload"
+      ],
+      "level": 1,
+      "count": 1,
+      "observed": 0.999755859375,
+      "fall_rate": 0.0
+    },
+    {
+      "axes": [
+        "friction"
+      ],
+      "level": 1,
+      "count": 1,
+      "observed": 0.998779296875,
+      "fall_rate": 0.0
+    },
+    {
+      "axes": [
+        "latency"
+      ],
+      "level": 1,
+      "count": 1,
+      "observed": 0.999267578125,
+      "fall_rate": 0.000732421875
+    },
+    {
+      "axes": [
+        "push"
+      ],
+      "level": 1,
+      "count": 1,
+      "observed": 0.999267578125,
+      "fall_rate": 0.000732421875
+    },
+    {
+      "axes": [
+        "motor_hip"
+      ],
+      "level": 2,
+      "count": 1,
+      "observed": 0.999755859375,
+      "fall_rate": 0.000244140625
+    },
+    {
+      "axes": [
+        "motor_thigh"
+      ],
+      "level": 2,
+      "count": 1,
+      "observed": 1.0,
+      "fall_rate": 0.0
+    },
+    {
+      "axes": [
+        "motor_calf"
+      ],
+      "level": 2,
+      "count": 1,
+      "observed": 0.956298828125,
+      "fall_rate": 0.000244140625
+    },
+    {
+      "axes": [
+        "payload"
+      ],
+      "level": 2,
+      "count": 1,
+      "observed": 0.970703125,
+      "fall_rate": 0.000732421875
+    },
+    {
+      "axes": [
+        "friction"
+      ],
+      "level": 2,
+      "count": 1,
+      "observed": 0.941162109375,
+      "fall_rate": 0.01220703125
+    },
+    {
+      "axes": [
+        "latency"
+      ],
+      "level": 2,
+      "count": 1,
+      "observed": 0.96826171875,
+      "fall_rate": 0.00048828125
+    },
+    {
+      "axes": [
+        "push"
+      ],
+      "level": 2,
+      "count": 1,
+      "observed": 0.98974609375,
+      "fall_rate": 0.009765625
+    },
+    {
+      "axes": [
+        "motor_hip"
+      ],
+      "level": 3,
+      "count": 1,
+      "observed": 0.999267578125,
+      "fall_rate": 0.000244140625
+    },
+    {
+      "axes": [
+        "motor_thigh"
+      ],
+      "level": 3,
+      "count": 1,
+      "observed": 0.9970703125,
+      "fall_rate": 0.0
+    },
+    {
+      "axes": [
+        "motor_calf"
+      ],
+      "level": 3,
+      "count": 1,
+      "observed": 0.516357421875,
+      "fall_rate": 0.15478515625
+    },
+    {
+      "axes": [
+        "payload"
+      ],
+      "level": 3,
+      "count": 1,
+      "observed": 0.8486328125,
+      "fall_rate": 0.051513671875
+    },
+    {
+      "axes": [
+        "friction"
+      ],
+      "level": 3,
+      "count": 1,
+      "observed": 0.634765625,
+      "fall_rate": 0.124755859375
+    },
+    {
+      "axes": [
+        "latency"
+      ],
+      "level": 3,
+      "count": 1,
+      "observed": 0.65234375,
+      "fall_rate": 0.0166015625
+    },
+    {
+      "axes": [
+        "push"
+      ],
+      "level": 3,
+      "count": 1,
+      "observed": 0.88818359375,
+      "fall_rate": 0.0556640625
+    },
+    {
+      "axes": [
+        "motor_hip"
+      ],
+      "level": 4,
+      "count": 1,
+      "observed": 0.98828125,
+      "fall_rate": 0.00048828125
+    },
+    {
+      "axes": [
+        "motor_thigh"
+      ],
+      "level": 4,
+      "count": 1,
+      "observed": 0.96923828125,
+      "fall_rate": 0.0
+    },
+    {
+      "axes": [
+        "motor_calf"
+      ],
+      "level": 4,
+      "count": 1,
+      "observed": 0.09033203125,
+      "fall_rate": 0.3515625
+    },
+    {
+      "axes": [
+        "payload"
+      ],
+      "level": 4,
+      "count": 1,
+      "observed": 0.6474609375,
+      "fall_rate": 0.165771484375
+    },
+    {
+      "axes": [
+        "friction"
+      ],
+      "level": 4,
+      "count": 1,
+      "observed": 0.254638671875,
+      "fall_rate": 0.26171875
+    },
+    {
+      "axes": [
+        "latency"
+      ],
+      "level": 4,
+      "count": 1,
+      "observed": 0.271728515625,
+      "fall_rate": 0.21484375
+    },
+    {
+      "axes": [
+        "push"
+      ],
+      "level": 4,
+      "count": 1,
+      "observed": 0.224609375,
+      "fall_rate": 0.187744140625
+    },
+    {
+      "axes": [
+        "motor_hip"
+      ],
+      "level": 5,
+      "count": 1,
+      "observed": 0.183837890625,
+      "fall_rate": 0.72021484375
+    },
+    {
+      "axes": [
+        "motor_thigh"
+      ],
+      "level": 5,
+      "count": 1,
+      "observed": 0.18017578125,
+      "fall_rate": 0.39794921875
+    },
+    {
+      "axes": [
+        "motor_calf"
+      ],
+      "level": 5,
+      "count": 1,
+      "observed": 0.0,
+      "fall_rate": 0.436767578125
+    },
+    {
+      "axes": [
+        "payload"
+      ],
+      "level": 5,
+      "count": 1,
+      "observed": 0.427978515625,
+      "fall_rate": 0.276123046875
+    },
+    {
+      "axes": [
+        "friction"
+      ],
+      "level": 5,
+      "count": 1,
+      "observed": 0.010009765625,
+      "fall_rate": 0.421875
+    },
+    {
+      "axes": [
+        "latency"
+      ],
+      "level": 5,
+      "count": 1,
+      "observed": 0.004638671875,
+      "fall_rate": 0.921875
+    },
+    {
+      "axes": [
+        "push"
+      ],
+      "level": 5,
+      "count": 1,
+      "observed": 0.0,
+      "fall_rate": 0.476806640625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.999267578125,
+      "fall_rate": 0.000244140625,
+      "singles": [
+        1.0,
+        0.999755859375
+      ],
+      "predicted": 0.999755859375,
+      "weakest": 0.999755859375,
+      "conjunction": 0.999755859375,
+      "emergent": 0.000732421875,
+      "compensated": 0.000244140625,
+      "agreement": 0.9990234375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.998291015625,
+      "fall_rate": 0.000244140625,
+      "singles": [
+        1.0,
+        0.998779296875
+      ],
+      "predicted": 0.998779296875,
+      "weakest": 0.998779296875,
+      "conjunction": 0.998779296875,
+      "emergent": 0.0009765625,
+      "compensated": 0.00048828125,
+      "agreement": 0.99853515625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "latency"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.9990234375,
+      "fall_rate": 0.0009765625,
+      "singles": [
+        1.0,
+        0.999267578125
+      ],
+      "predicted": 0.999267578125,
+      "weakest": 0.999267578125,
+      "conjunction": 0.999267578125,
+      "emergent": 0.0009765625,
+      "compensated": 0.000732421875,
+      "agreement": 0.998291015625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "push"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.999267578125,
+      "fall_rate": 0.000732421875,
+      "singles": [
+        1.0,
+        0.999267578125
+      ],
+      "predicted": 0.999267578125,
+      "weakest": 0.999267578125,
+      "conjunction": 0.999267578125,
+      "emergent": 0.000732421875,
+      "compensated": 0.000732421875,
+      "agreement": 0.99853515625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.998779296875,
+      "fall_rate": 0.000244140625,
+      "singles": [
+        1.0,
+        0.999755859375
+      ],
+      "predicted": 0.999755859375,
+      "weakest": 0.999755859375,
+      "conjunction": 0.999755859375,
+      "emergent": 0.001220703125,
+      "compensated": 0.000244140625,
+      "agreement": 0.99853515625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.9990234375,
+      "fall_rate": 0.000244140625,
+      "singles": [
+        1.0,
+        0.998779296875
+      ],
+      "predicted": 0.998779296875,
+      "weakest": 0.998779296875,
+      "conjunction": 0.998779296875,
+      "emergent": 0.00048828125,
+      "compensated": 0.000732421875,
+      "agreement": 0.998779296875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "latency"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.9990234375,
+      "fall_rate": 0.00048828125,
+      "singles": [
+        1.0,
+        0.999267578125
+      ],
+      "predicted": 0.999267578125,
+      "weakest": 0.999267578125,
+      "conjunction": 0.999267578125,
+      "emergent": 0.0009765625,
+      "compensated": 0.000732421875,
+      "agreement": 0.998291015625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "push"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.99951171875,
+      "fall_rate": 0.00048828125,
+      "singles": [
+        1.0,
+        0.999267578125
+      ],
+      "predicted": 0.999267578125,
+      "weakest": 0.999267578125,
+      "conjunction": 0.999267578125,
+      "emergent": 0.00048828125,
+      "compensated": 0.000732421875,
+      "agreement": 0.998779296875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.99072265625,
+      "fall_rate": 0.000244140625,
+      "singles": [
+        1.0,
+        0.999755859375
+      ],
+      "predicted": 0.999755859375,
+      "weakest": 0.999755859375,
+      "conjunction": 0.999755859375,
+      "emergent": 0.00927734375,
+      "compensated": 0.000244140625,
+      "agreement": 0.990478515625
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.99609375,
+      "fall_rate": 0.000732421875,
+      "singles": [
+        1.0,
+        0.998779296875
+      ],
+      "predicted": 0.998779296875,
+      "weakest": 0.998779296875,
+      "conjunction": 0.998779296875,
+      "emergent": 0.003173828125,
+      "compensated": 0.00048828125,
+      "agreement": 0.996337890625
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "latency"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.998779296875,
+      "fall_rate": 0.00048828125,
+      "singles": [
+        1.0,
+        0.999267578125
+      ],
+      "predicted": 0.999267578125,
+      "weakest": 0.999267578125,
+      "conjunction": 0.999267578125,
+      "emergent": 0.001220703125,
+      "compensated": 0.000732421875,
+      "agreement": 0.998046875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "push"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.998291015625,
+      "fall_rate": 0.000732421875,
+      "singles": [
+        1.0,
+        0.999267578125
+      ],
+      "predicted": 0.999267578125,
+      "weakest": 0.999267578125,
+      "conjunction": 0.999267578125,
+      "emergent": 0.001708984375,
+      "compensated": 0.000732421875,
+      "agreement": 0.99755859375
+    },
+    {
+      "axes": [
+        "payload",
+        "friction"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.996337890625,
+      "fall_rate": 0.00048828125,
+      "singles": [
+        0.999755859375,
+        0.998779296875
+      ],
+      "predicted": 0.9985354542732239,
+      "weakest": 0.998779296875,
+      "conjunction": 0.99853515625,
+      "emergent": 0.002685546875,
+      "compensated": 0.00048828125,
+      "agreement": 0.996826171875
+    },
+    {
+      "axes": [
+        "payload",
+        "latency"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.990478515625,
+      "fall_rate": 0.000732421875,
+      "singles": [
+        0.999755859375,
+        0.999267578125
+      ],
+      "predicted": 0.9990236163139343,
+      "weakest": 0.999267578125,
+      "conjunction": 0.9990234375,
+      "emergent": 0.00927734375,
+      "compensated": 0.000732421875,
+      "agreement": 0.989990234375
+    },
+    {
+      "axes": [
+        "payload",
+        "push"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.994873046875,
+      "fall_rate": 0.000244140625,
+      "singles": [
+        0.999755859375,
+        0.999267578125
+      ],
+      "predicted": 0.9990236163139343,
+      "weakest": 0.999267578125,
+      "conjunction": 0.9990234375,
+      "emergent": 0.005126953125,
+      "compensated": 0.0009765625,
+      "agreement": 0.993896484375
+    },
+    {
+      "axes": [
+        "friction",
+        "latency"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.980224609375,
+      "fall_rate": 0.0048828125,
+      "singles": [
+        0.998779296875,
+        0.999267578125
+      ],
+      "predicted": 0.9980477690696716,
+      "weakest": 0.998779296875,
+      "conjunction": 0.998046875,
+      "emergent": 0.018310546875,
+      "compensated": 0.00048828125,
+      "agreement": 0.981201171875
+    },
+    {
+      "axes": [
+        "friction",
+        "push"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.9990234375,
+      "fall_rate": 0.000244140625,
+      "singles": [
+        0.998779296875,
+        0.999267578125
+      ],
+      "predicted": 0.9980477690696716,
+      "weakest": 0.998779296875,
+      "conjunction": 0.998046875,
+      "emergent": 0.0,
+      "compensated": 0.0009765625,
+      "agreement": 0.9990234375
+    },
+    {
+      "axes": [
+        "latency",
+        "push"
+      ],
+      "level": 1,
+      "count": 2,
+      "observed": 0.988525390625,
+      "fall_rate": 0.003662109375,
+      "singles": [
+        0.999267578125,
+        0.999267578125
+      ],
+      "predicted": 0.998535692691803,
+      "weakest": 0.999267578125,
+      "conjunction": 0.99853515625,
+      "emergent": 0.0107421875,
+      "compensated": 0.000732421875,
+      "agreement": 0.988525390625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.9541015625,
+      "fall_rate": 0.001220703125,
+      "singles": [
+        0.999755859375,
+        0.970703125
+      ],
+      "predicted": 0.970466136932373,
+      "weakest": 0.970703125,
+      "conjunction": 0.970458984375,
+      "emergent": 0.03759765625,
+      "compensated": 0.021240234375,
+      "agreement": 0.941162109375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.94189453125,
+      "fall_rate": 0.017822265625,
+      "singles": [
+        0.999755859375,
+        0.941162109375
+      ],
+      "predicted": 0.9409323334693909,
+      "weakest": 0.941162109375,
+      "conjunction": 0.94091796875,
+      "emergent": 0.01123046875,
+      "compensated": 0.01220703125,
+      "agreement": 0.9765625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "latency"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.934814453125,
+      "fall_rate": 0.001220703125,
+      "singles": [
+        0.999755859375,
+        0.96826171875
+      ],
+      "predicted": 0.9680253267288208,
+      "weakest": 0.96826171875,
+      "conjunction": 0.968017578125,
+      "emergent": 0.03662109375,
+      "compensated": 0.00341796875,
+      "agreement": 0.9599609375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "push"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.9755859375,
+      "fall_rate": 0.018310546875,
+      "singles": [
+        0.999755859375,
+        0.98974609375
+      ],
+      "predicted": 0.9895044565200806,
+      "weakest": 0.98974609375,
+      "conjunction": 0.989501953125,
+      "emergent": 0.02001953125,
+      "compensated": 0.006103515625,
+      "agreement": 0.973876953125
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.933349609375,
+      "fall_rate": 0.001708984375,
+      "singles": [
+        1.0,
+        0.970703125
+      ],
+      "predicted": 0.970703125,
+      "weakest": 0.970703125,
+      "conjunction": 0.970703125,
+      "emergent": 0.0576171875,
+      "compensated": 0.020263671875,
+      "agreement": 0.922119140625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.9423828125,
+      "fall_rate": 0.01513671875,
+      "singles": [
+        1.0,
+        0.941162109375
+      ],
+      "predicted": 0.941162109375,
+      "weakest": 0.941162109375,
+      "conjunction": 0.941162109375,
+      "emergent": 0.01806640625,
+      "compensated": 0.019287109375,
+      "agreement": 0.962646484375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "latency"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.937744140625,
+      "fall_rate": 0.001708984375,
+      "singles": [
+        1.0,
+        0.96826171875
+      ],
+      "predicted": 0.96826171875,
+      "weakest": 0.96826171875,
+      "conjunction": 0.96826171875,
+      "emergent": 0.03466796875,
+      "compensated": 0.004150390625,
+      "agreement": 0.961181640625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "push"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.974853515625,
+      "fall_rate": 0.010986328125,
+      "singles": [
+        1.0,
+        0.98974609375
+      ],
+      "predicted": 0.98974609375,
+      "weakest": 0.98974609375,
+      "conjunction": 0.98974609375,
+      "emergent": 0.02099609375,
+      "compensated": 0.006103515625,
+      "agreement": 0.972900390625
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.705810546875,
+      "fall_rate": 0.07470703125,
+      "singles": [
+        0.956298828125,
+        0.970703125
+      ],
+      "predicted": 0.9282822608947754,
+      "weakest": 0.956298828125,
+      "conjunction": 0.93310546875,
+      "emergent": 0.24365234375,
+      "compensated": 0.016357421875,
+      "agreement": 0.739990234375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.87744140625,
+      "fall_rate": 0.029052734375,
+      "singles": [
+        0.956298828125,
+        0.941162109375
+      ],
+      "predicted": 0.9000322222709656,
+      "weakest": 0.941162109375,
+      "conjunction": 0.8974609375,
+      "emergent": 0.04931640625,
+      "compensated": 0.029296875,
+      "agreement": 0.92138671875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "latency"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.85400390625,
+      "fall_rate": 0.02001953125,
+      "singles": [
+        0.956298828125,
+        0.96826171875
+      ],
+      "predicted": 0.9259475469589233,
+      "weakest": 0.956298828125,
+      "conjunction": 0.926025390625,
+      "emergent": 0.08154296875,
+      "compensated": 0.009521484375,
+      "agreement": 0.908935546875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "push"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.793212890625,
+      "fall_rate": 0.05908203125,
+      "singles": [
+        0.956298828125,
+        0.98974609375
+      ],
+      "predicted": 0.9464930295944214,
+      "weakest": 0.956298828125,
+      "conjunction": 0.946044921875,
+      "emergent": 0.16162109375,
+      "compensated": 0.0087890625,
+      "agreement": 0.82958984375
+    },
+    {
+      "axes": [
+        "payload",
+        "friction"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.881103515625,
+      "fall_rate": 0.02685546875,
+      "singles": [
+        0.970703125,
+        0.941162109375
+      ],
+      "predicted": 0.9135890007019043,
+      "weakest": 0.941162109375,
+      "conjunction": 0.912109375,
+      "emergent": 0.052978515625,
+      "compensated": 0.02197265625,
+      "agreement": 0.925048828125
+    },
+    {
+      "axes": [
+        "payload",
+        "latency"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.828857421875,
+      "fall_rate": 0.032958984375,
+      "singles": [
+        0.970703125,
+        0.96826171875
+      ],
+      "predicted": 0.9398946762084961,
+      "weakest": 0.96826171875,
+      "conjunction": 0.941162109375,
+      "emergent": 0.11767578125,
+      "compensated": 0.00537109375,
+      "agreement": 0.876953125
+    },
+    {
+      "axes": [
+        "payload",
+        "push"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.75634765625,
+      "fall_rate": 0.0712890625,
+      "singles": [
+        0.970703125,
+        0.98974609375
+      ],
+      "predicted": 0.960749626159668,
+      "weakest": 0.970703125,
+      "conjunction": 0.9609375,
+      "emergent": 0.210205078125,
+      "compensated": 0.005615234375,
+      "agreement": 0.7841796875
+    },
+    {
+      "axes": [
+        "friction",
+        "latency"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.740478515625,
+      "fall_rate": 0.072021484375,
+      "singles": [
+        0.941162109375,
+        0.96826171875
+      ],
+      "predicted": 0.911291241645813,
+      "weakest": 0.941162109375,
+      "conjunction": 0.9296875,
+      "emergent": 0.213623046875,
+      "compensated": 0.0244140625,
+      "agreement": 0.761962890625
+    },
+    {
+      "axes": [
+        "friction",
+        "push"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.883544921875,
+      "fall_rate": 0.053955078125,
+      "singles": [
+        0.941162109375,
+        0.98974609375
+      ],
+      "predicted": 0.9315115213394165,
+      "weakest": 0.941162109375,
+      "conjunction": 0.93115234375,
+      "emergent": 0.062255859375,
+      "compensated": 0.0146484375,
+      "agreement": 0.923095703125
+    },
+    {
+      "axes": [
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 2,
+      "observed": 0.544189453125,
+      "fall_rate": 0.061279296875,
+      "singles": [
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9583332538604736,
+      "weakest": 0.96826171875,
+      "conjunction": 0.958984375,
+      "emergent": 0.415283203125,
+      "compensated": 0.00048828125,
+      "agreement": 0.584228515625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "friction"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.861083984375,
+      "fall_rate": 0.0390625,
+      "singles": [
+        0.999755859375,
+        0.970703125,
+        0.941162109375
+      ],
+      "predicted": 0.9133659565122798,
+      "weakest": 0.941162109375,
+      "conjunction": 0.911865234375,
+      "emergent": 0.087646484375,
+      "compensated": 0.036865234375,
+      "agreement": 0.87548828125,
+      "pairs_conjunction": 0.829345703125,
+      "pairs_emergent": 0.037109375,
+      "pairs_agreement": 0.89404296875
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "latency"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.76904296875,
+      "fall_rate": 0.038818359375,
+      "singles": [
+        0.999755859375,
+        0.970703125,
+        0.96826171875
+      ],
+      "predicted": 0.9396652097348124,
+      "weakest": 0.96826171875,
+      "conjunction": 0.94091796875,
+      "emergent": 0.185302734375,
+      "compensated": 0.013427734375,
+      "agreement": 0.80126953125,
+      "pairs_conjunction": 0.79052734375,
+      "pairs_emergent": 0.085205078125,
+      "pairs_agreement": 0.85107421875
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.687744140625,
+      "fall_rate": 0.07470703125,
+      "singles": [
+        0.999755859375,
+        0.970703125,
+        0.98974609375
+      ],
+      "predicted": 0.9605150681454688,
+      "weakest": 0.970703125,
+      "conjunction": 0.960693359375,
+      "emergent": 0.28515625,
+      "compensated": 0.01220703125,
+      "agreement": 0.70263671875,
+      "pairs_conjunction": 0.7255859375,
+      "pairs_emergent": 0.166259765625,
+      "pairs_agreement": 0.705322265625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction",
+        "latency"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.719970703125,
+      "fall_rate": 0.08056640625,
+      "singles": [
+        0.999755859375,
+        0.941162109375,
+        0.96826171875
+      ],
+      "predicted": 0.9110687584325206,
+      "weakest": 0.941162109375,
+      "conjunction": 0.929443359375,
+      "emergent": 0.231201171875,
+      "compensated": 0.021728515625,
+      "agreement": 0.7470703125,
+      "pairs_conjunction": 0.710205078125,
+      "pairs_emergent": 0.04736328125,
+      "pairs_agreement": 0.8955078125
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.852783203125,
+      "fall_rate": 0.054443359375,
+      "singles": [
+        0.999755859375,
+        0.941162109375,
+        0.98974609375
+      ],
+      "predicted": 0.931284101534402,
+      "weakest": 0.941162109375,
+      "conjunction": 0.930908203125,
+      "emergent": 0.0966796875,
+      "compensated": 0.0185546875,
+      "agreement": 0.884765625,
+      "pairs_conjunction": 0.857177734375,
+      "pairs_emergent": 0.06640625,
+      "pairs_agreement": 0.87158203125
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.46240234375,
+      "fall_rate": 0.06591796875,
+      "singles": [
+        0.999755859375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9580992857809179,
+      "weakest": 0.96826171875,
+      "conjunction": 0.958740234375,
+      "emergent": 0.496826171875,
+      "compensated": 0.00048828125,
+      "agreement": 0.502685546875,
+      "pairs_conjunction": 0.543212890625,
+      "pairs_emergent": 0.116943359375,
+      "pairs_agreement": 0.846923828125
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "friction"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.8671875,
+      "fall_rate": 0.027099609375,
+      "singles": [
+        1.0,
+        0.970703125,
+        0.941162109375
+      ],
+      "predicted": 0.9135890007019043,
+      "weakest": 0.941162109375,
+      "conjunction": 0.912109375,
+      "emergent": 0.089111328125,
+      "compensated": 0.044189453125,
+      "agreement": 0.86669921875,
+      "pairs_conjunction": 0.812255859375,
+      "pairs_emergent": 0.02685546875,
+      "pairs_agreement": 0.891357421875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "latency"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.765380859375,
+      "fall_rate": 0.03515625,
+      "singles": [
+        1.0,
+        0.970703125,
+        0.96826171875
+      ],
+      "predicted": 0.9398946762084961,
+      "weakest": 0.96826171875,
+      "conjunction": 0.941162109375,
+      "emergent": 0.1884765625,
+      "compensated": 0.0126953125,
+      "agreement": 0.798828125,
+      "pairs_conjunction": 0.776611328125,
+      "pairs_emergent": 0.083740234375,
+      "pairs_agreement": 0.84375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.63232421875,
+      "fall_rate": 0.082763671875,
+      "singles": [
+        1.0,
+        0.970703125,
+        0.98974609375
+      ],
+      "predicted": 0.960749626159668,
+      "weakest": 0.970703125,
+      "conjunction": 0.9609375,
+      "emergent": 0.3408203125,
+      "compensated": 0.01220703125,
+      "agreement": 0.64697265625,
+      "pairs_conjunction": 0.712158203125,
+      "pairs_emergent": 0.199951171875,
+      "pairs_agreement": 0.679931640625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction",
+        "latency"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.721923828125,
+      "fall_rate": 0.087158203125,
+      "singles": [
+        1.0,
+        0.941162109375,
+        0.96826171875
+      ],
+      "predicted": 0.911291241645813,
+      "weakest": 0.941162109375,
+      "conjunction": 0.9296875,
+      "emergent": 0.2275390625,
+      "compensated": 0.019775390625,
+      "agreement": 0.752685546875,
+      "pairs_conjunction": 0.71240234375,
+      "pairs_emergent": 0.053466796875,
+      "pairs_agreement": 0.883544921875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.86181640625,
+      "fall_rate": 0.0517578125,
+      "singles": [
+        1.0,
+        0.941162109375,
+        0.98974609375
+      ],
+      "predicted": 0.9315115213394165,
+      "weakest": 0.941162109375,
+      "conjunction": 0.93115234375,
+      "emergent": 0.091796875,
+      "compensated": 0.0224609375,
+      "agreement": 0.8857421875,
+      "pairs_conjunction": 0.8544921875,
+      "pairs_emergent": 0.051513671875,
+      "pairs_agreement": 0.8896484375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.473876953125,
+      "fall_rate": 0.059814453125,
+      "singles": [
+        1.0,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9583332538604736,
+      "weakest": 0.96826171875,
+      "conjunction": 0.958984375,
+      "emergent": 0.4853515625,
+      "compensated": 0.000244140625,
+      "agreement": 0.514404296875,
+      "pairs_conjunction": 0.542236328125,
+      "pairs_emergent": 0.114013671875,
+      "pairs_agreement": 0.84033203125
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "friction"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.60498046875,
+      "fall_rate": 0.12060546875,
+      "singles": [
+        0.956298828125,
+        0.970703125,
+        0.941162109375
+      ],
+      "predicted": 0.8736640907591209,
+      "weakest": 0.941162109375,
+      "conjunction": 0.87451171875,
+      "emergent": 0.29833984375,
+      "compensated": 0.02880859375,
+      "agreement": 0.6728515625,
+      "pairs_conjunction": 0.5966796875,
+      "pairs_emergent": 0.082763671875,
+      "pairs_agreement": 0.826171875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "latency"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.501220703125,
+      "fall_rate": 0.0966796875,
+      "singles": [
+        0.956298828125,
+        0.970703125,
+        0.96826171875
+      ],
+      "predicted": 0.8988201774191111,
+      "weakest": 0.956298828125,
+      "conjunction": 0.904052734375,
+      "emergent": 0.40771484375,
+      "compensated": 0.0048828125,
+      "agreement": 0.58740234375,
+      "pairs_conjunction": 0.590087890625,
+      "pairs_emergent": 0.138671875,
+      "pairs_agreement": 0.8115234375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.307861328125,
+      "fall_rate": 0.24755859375,
+      "singles": [
+        0.956298828125,
+        0.970703125,
+        0.98974609375
+      ],
+      "predicted": 0.9187637416180223,
+      "weakest": 0.956298828125,
+      "conjunction": 0.92333984375,
+      "emergent": 0.619873046875,
+      "compensated": 0.00439453125,
+      "agreement": 0.375732421875,
+      "pairs_conjunction": 0.510986328125,
+      "pairs_emergent": 0.266845703125,
+      "pairs_agreement": 0.66943359375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction",
+        "latency"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.63134765625,
+      "fall_rate": 0.10888671875,
+      "singles": [
+        0.956298828125,
+        0.941162109375,
+        0.96826171875
+      ],
+      "predicted": 0.8714667464664672,
+      "weakest": 0.941162109375,
+      "conjunction": 0.887451171875,
+      "emergent": 0.277099609375,
+      "compensated": 0.02099609375,
+      "agreement": 0.701904296875,
+      "pairs_conjunction": 0.646240234375,
+      "pairs_emergent": 0.111328125,
+      "pairs_agreement": 0.792236328125
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.436767578125,
+      "fall_rate": 0.296142578125,
+      "singles": [
+        0.956298828125,
+        0.941162109375,
+        0.98974609375
+      ],
+      "predicted": 0.8908033762418199,
+      "weakest": 0.941162109375,
+      "conjunction": 0.887451171875,
+      "emergent": 0.467041015625,
+      "compensated": 0.016357421875,
+      "agreement": 0.5166015625,
+      "pairs_conjunction": 0.66943359375,
+      "pairs_emergent": 0.301513671875,
+      "pairs_agreement": 0.629638671875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.28076171875,
+      "fall_rate": 0.125732421875,
+      "singles": [
+        0.956298828125,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9164529676199891,
+      "weakest": 0.956298828125,
+      "conjunction": 0.916748046875,
+      "emergent": 0.636474609375,
+      "compensated": 0.00048828125,
+      "agreement": 0.363037109375,
+      "pairs_conjunction": 0.441162109375,
+      "pairs_emergent": 0.199951171875,
+      "pairs_agreement": 0.760498046875
+    },
+    {
+      "axes": [
+        "payload",
+        "friction",
+        "latency"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.62060546875,
+      "fall_rate": 0.1435546875,
+      "singles": [
+        0.970703125,
+        0.941162109375,
+        0.96826171875
+      ],
+      "predicted": 0.8845932560507208,
+      "weakest": 0.941162109375,
+      "conjunction": 0.902587890625,
+      "emergent": 0.294189453125,
+      "compensated": 0.01220703125,
+      "agreement": 0.693603515625,
+      "pairs_conjunction": 0.644287109375,
+      "pairs_emergent": 0.106689453125,
+      "pairs_agreement": 0.810302734375
+    },
+    {
+      "axes": [
+        "payload",
+        "friction",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.474609375,
+      "fall_rate": 0.285400390625,
+      "singles": [
+        0.970703125,
+        0.941162109375,
+        0.98974609375
+      ],
+      "predicted": 0.9042211447376758,
+      "weakest": 0.941162109375,
+      "conjunction": 0.902587890625,
+      "emergent": 0.437255859375,
+      "compensated": 0.00927734375,
+      "agreement": 0.553466796875,
+      "pairs_conjunction": 0.653564453125,
+      "pairs_emergent": 0.240234375,
+      "pairs_agreement": 0.698486328125
+    },
+    {
+      "axes": [
+        "payload",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.263916015625,
+      "fall_rate": 0.15869140625,
+      "singles": [
+        0.970703125,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9302570843137801,
+      "weakest": 0.96826171875,
+      "conjunction": 0.932373046875,
+      "emergent": 0.66845703125,
+      "compensated": 0.0,
+      "agreement": 0.33154296875,
+      "pairs_conjunction": 0.444580078125,
+      "pairs_emergent": 0.2138671875,
+      "pairs_agreement": 0.7529296875
+    },
+    {
+      "axes": [
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 3,
+      "observed": 0.167236328125,
+      "fall_rate": 0.393798828125,
+      "singles": [
+        0.941162109375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9019469466875307,
+      "weakest": 0.941162109375,
+      "conjunction": 0.920654296875,
+      "emergent": 0.75390625,
+      "compensated": 0.00048828125,
+      "agreement": 0.24560546875,
+      "pairs_conjunction": 0.4833984375,
+      "pairs_emergent": 0.3310546875,
+      "pairs_agreement": 0.654052734375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "friction",
+        "latency"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.5712890625,
+      "fall_rate": 0.1455078125,
+      "singles": [
+        0.999755859375,
+        0.970703125,
+        0.941162109375,
+        0.96826171875
+      ],
+      "predicted": 0.8843772909003178,
+      "weakest": 0.941162109375,
+      "conjunction": 0.90234375,
+      "emergent": 0.34326171875,
+      "compensated": 0.01220703125,
+      "agreement": 0.64453125,
+      "pairs_conjunction": 0.6298828125,
+      "pairs_emergent": 0.142822265625,
+      "pairs_agreement": 0.77294921875
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "friction",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.40234375,
+      "fall_rate": 0.291015625,
+      "singles": [
+        0.999755859375,
+        0.970703125,
+        0.941162109375,
+        0.98974609375
+      ],
+      "predicted": 0.9040003876222613,
+      "weakest": 0.941162109375,
+      "conjunction": 0.90234375,
+      "emergent": 0.51123046875,
+      "compensated": 0.01123046875,
+      "agreement": 0.4775390625,
+      "pairs_conjunction": 0.627197265625,
+      "pairs_emergent": 0.311767578125,
+      "pairs_agreement": 0.601318359375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.21533203125,
+      "fall_rate": 0.160400390625,
+      "singles": [
+        0.999755859375,
+        0.970703125,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.930029970767805,
+      "weakest": 0.96826171875,
+      "conjunction": 0.93212890625,
+      "emergent": 0.717041015625,
+      "compensated": 0.000244140625,
+      "agreement": 0.28271484375,
+      "pairs_conjunction": 0.4375,
+      "pairs_emergent": 0.267822265625,
+      "pairs_agreement": 0.6865234375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.13427734375,
+      "fall_rate": 0.398193359375,
+      "singles": [
+        0.999755859375,
+        0.941162109375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9017267447962496,
+      "weakest": 0.941162109375,
+      "conjunction": 0.92041015625,
+      "emergent": 0.786865234375,
+      "compensated": 0.000732421875,
+      "agreement": 0.21240234375,
+      "pairs_conjunction": 0.482421875,
+      "pairs_emergent": 0.361572265625,
+      "pairs_agreement": 0.625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "friction",
+        "latency"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.615234375,
+      "fall_rate": 0.13525390625,
+      "singles": [
+        1.0,
+        0.970703125,
+        0.941162109375,
+        0.96826171875
+      ],
+      "predicted": 0.8845932560507208,
+      "weakest": 0.941162109375,
+      "conjunction": 0.902587890625,
+      "emergent": 0.3017578125,
+      "compensated": 0.014404296875,
+      "agreement": 0.683837890625,
+      "pairs_conjunction": 0.6220703125,
+      "pairs_emergent": 0.111328125,
+      "pairs_agreement": 0.7841796875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "friction",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.455078125,
+      "fall_rate": 0.227783203125,
+      "singles": [
+        1.0,
+        0.970703125,
+        0.941162109375,
+        0.98974609375
+      ],
+      "predicted": 0.9042211447376758,
+      "weakest": 0.941162109375,
+      "conjunction": 0.902587890625,
+      "emergent": 0.46142578125,
+      "compensated": 0.013916015625,
+      "agreement": 0.524658203125,
+      "pairs_conjunction": 0.61669921875,
+      "pairs_emergent": 0.26513671875,
+      "pairs_agreement": 0.63134765625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.196533203125,
+      "fall_rate": 0.18115234375,
+      "singles": [
+        1.0,
+        0.970703125,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9302570843137801,
+      "weakest": 0.96826171875,
+      "conjunction": 0.932373046875,
+      "emergent": 0.736083984375,
+      "compensated": 0.000244140625,
+      "agreement": 0.263671875,
+      "pairs_conjunction": 0.43359375,
+      "pairs_emergent": 0.2783203125,
+      "pairs_agreement": 0.680419921875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.188720703125,
+      "fall_rate": 0.36474609375,
+      "singles": [
+        1.0,
+        0.941162109375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.9019469466875307,
+      "weakest": 0.941162109375,
+      "conjunction": 0.920654296875,
+      "emergent": 0.732421875,
+      "compensated": 0.00048828125,
+      "agreement": 0.26708984375,
+      "pairs_conjunction": 0.48193359375,
+      "pairs_emergent": 0.310302734375,
+      "pairs_agreement": 0.672607421875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "friction",
+        "latency"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.3447265625,
+      "fall_rate": 0.23095703125,
+      "singles": [
+        0.956298828125,
+        0.970703125,
+        0.941162109375,
+        0.96826171875
+      ],
+      "predicted": 0.8459354941285824,
+      "weakest": 0.941162109375,
+      "conjunction": 0.865478515625,
+      "emergent": 0.5263671875,
+      "compensated": 0.005615234375,
+      "agreement": 0.468017578125,
+      "pairs_conjunction": 0.46826171875,
+      "pairs_emergent": 0.1904296875,
+      "pairs_agreement": 0.74267578125
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "friction",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.147705078125,
+      "fall_rate": 0.48046875,
+      "singles": [
+        0.956298828125,
+        0.970703125,
+        0.941162109375,
+        0.98974609375
+      ],
+      "predicted": 0.8647056210784854,
+      "weakest": 0.941162109375,
+      "conjunction": 0.864990234375,
+      "emergent": 0.719970703125,
+      "compensated": 0.002685546875,
+      "agreement": 0.27734375,
+      "pairs_conjunction": 0.430908203125,
+      "pairs_emergent": 0.319091796875,
+      "pairs_agreement": 0.64501953125
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.05908203125,
+      "fall_rate": 0.3125,
+      "singles": [
+        0.956298828125,
+        0.970703125,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.8896037595842472,
+      "weakest": 0.956298828125,
+      "conjunction": 0.895263671875,
+      "emergent": 0.836181640625,
+      "compensated": 0.0,
+      "agreement": 0.163818359375,
+      "pairs_conjunction": 0.3125,
+      "pairs_emergent": 0.2685546875,
+      "pairs_agreement": 0.71630859375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.06103515625,
+      "fall_rate": 0.575927734375,
+      "singles": [
+        0.956298828125,
+        0.941162109375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.8625308081482075,
+      "weakest": 0.941162109375,
+      "conjunction": 0.87841796875,
+      "emergent": 0.8173828125,
+      "compensated": 0.0,
+      "agreement": 0.1826171875,
+      "pairs_conjunction": 0.38427734375,
+      "pairs_emergent": 0.3369140625,
+      "pairs_agreement": 0.6494140625
+    },
+    {
+      "axes": [
+        "payload",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 4,
+      "observed": 0.066162109375,
+      "fall_rate": 0.60595703125,
+      "singles": [
+        0.970703125,
+        0.941162109375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.8755227197337945,
+      "weakest": 0.941162109375,
+      "conjunction": 0.89404296875,
+      "emergent": 0.828125,
+      "compensated": 0.000244140625,
+      "agreement": 0.171630859375,
+      "pairs_conjunction": 0.397216796875,
+      "pairs_emergent": 0.340576171875,
+      "pairs_agreement": 0.64990234375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 5,
+      "observed": 0.03857421875,
+      "fall_rate": 0.581298828125,
+      "singles": [
+        0.999755859375,
+        0.970703125,
+        0.941162109375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.8753089690697969,
+      "weakest": 0.941162109375,
+      "conjunction": 0.893798828125,
+      "emergent": 0.855224609375,
+      "compensated": 0.0,
+      "agreement": 0.144775390625,
+      "pairs_conjunction": 0.392333984375,
+      "pairs_emergent": 0.360107421875,
+      "pairs_agreement": 0.633544921875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 5,
+      "observed": 0.072265625,
+      "fall_rate": 0.51123046875,
+      "singles": [
+        1.0,
+        0.970703125,
+        0.941162109375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.8755227197337945,
+      "weakest": 0.941162109375,
+      "conjunction": 0.89404296875,
+      "emergent": 0.82177734375,
+      "compensated": 0.0,
+      "agreement": 0.17822265625,
+      "pairs_conjunction": 0.390380859375,
+      "pairs_emergent": 0.33154296875,
+      "pairs_agreement": 0.655029296875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 2,
+      "count": 5,
+      "observed": 0.0166015625,
+      "fall_rate": 0.666748046875,
+      "singles": [
+        0.956298828125,
+        0.970703125,
+        0.941162109375,
+        0.96826171875,
+        0.98974609375
+      ],
+      "predicted": 0.8372613508782405,
+      "weakest": 0.941162109375,
+      "conjunction": 0.85693359375,
+      "emergent": 0.84033203125,
+      "compensated": 0.0,
+      "agreement": 0.15966796875,
+      "pairs_conjunction": 0.2763671875,
+      "pairs_emergent": 0.26416015625,
+      "pairs_agreement": 0.7314453125
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.7734375,
+      "fall_rate": 0.073486328125,
+      "singles": [
+        0.999267578125,
+        0.8486328125
+      ],
+      "predicted": 0.8480112552642822,
+      "weakest": 0.8486328125,
+      "conjunction": 0.848388671875,
+      "emergent": 0.16357421875,
+      "compensated": 0.088623046875,
+      "agreement": 0.747802734375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.58642578125,
+      "fall_rate": 0.143310546875,
+      "singles": [
+        0.999267578125,
+        0.634765625
+      ],
+      "predicted": 0.634300708770752,
+      "weakest": 0.634765625,
+      "conjunction": 0.634765625,
+      "emergent": 0.08349609375,
+      "compensated": 0.03515625,
+      "agreement": 0.88134765625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "latency"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.578857421875,
+      "fall_rate": 0.0283203125,
+      "singles": [
+        0.999267578125,
+        0.65234375
+      ],
+      "predicted": 0.6518659591674805,
+      "weakest": 0.65234375,
+      "conjunction": 0.65234375,
+      "emergent": 0.107177734375,
+      "compensated": 0.03369140625,
+      "agreement": 0.859130859375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "push"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.633544921875,
+      "fall_rate": 0.068603515625,
+      "singles": [
+        0.999267578125,
+        0.88818359375
+      ],
+      "predicted": 0.8875330686569214,
+      "weakest": 0.88818359375,
+      "conjunction": 0.887939453125,
+      "emergent": 0.273681640625,
+      "compensated": 0.019287109375,
+      "agreement": 0.70703125
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.66259765625,
+      "fall_rate": 0.08984375,
+      "singles": [
+        0.9970703125,
+        0.8486328125
+      ],
+      "predicted": 0.8461465835571289,
+      "weakest": 0.8486328125,
+      "conjunction": 0.84619140625,
+      "emergent": 0.264892578125,
+      "compensated": 0.081298828125,
+      "agreement": 0.65380859375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.64404296875,
+      "fall_rate": 0.111083984375,
+      "singles": [
+        0.9970703125,
+        0.634765625
+      ],
+      "predicted": 0.6329059600830078,
+      "weakest": 0.634765625,
+      "conjunction": 0.634521484375,
+      "emergent": 0.067138671875,
+      "compensated": 0.07666015625,
+      "agreement": 0.856201171875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "latency"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.564208984375,
+      "fall_rate": 0.015380859375,
+      "singles": [
+        0.9970703125,
+        0.65234375
+      ],
+      "predicted": 0.6504325866699219,
+      "weakest": 0.65234375,
+      "conjunction": 0.65234375,
+      "emergent": 0.113525390625,
+      "compensated": 0.025390625,
+      "agreement": 0.861083984375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "push"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.57861328125,
+      "fall_rate": 0.058349609375,
+      "singles": [
+        0.9970703125,
+        0.88818359375
+      ],
+      "predicted": 0.8855814933776855,
+      "weakest": 0.88818359375,
+      "conjunction": 0.887451171875,
+      "emergent": 0.340087890625,
+      "compensated": 0.03125,
+      "agreement": 0.628662109375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.109375,
+      "fall_rate": 0.36083984375,
+      "singles": [
+        0.516357421875,
+        0.8486328125
+      ],
+      "predicted": 0.4381978511810303,
+      "weakest": 0.516357421875,
+      "conjunction": 0.444091796875,
+      "emergent": 0.36572265625,
+      "compensated": 0.031005859375,
+      "agreement": 0.603271484375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.09033203125,
+      "fall_rate": 0.316162109375,
+      "singles": [
+        0.516357421875,
+        0.634765625
+      ],
+      "predicted": 0.32776594161987305,
+      "weakest": 0.516357421875,
+      "conjunction": 0.333251953125,
+      "emergent": 0.284423828125,
+      "compensated": 0.04150390625,
+      "agreement": 0.674072265625
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "latency"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.111083984375,
+      "fall_rate": 0.341796875,
+      "singles": [
+        0.516357421875,
+        0.65234375
+      ],
+      "predicted": 0.33684253692626953,
+      "weakest": 0.516357421875,
+      "conjunction": 0.3388671875,
+      "emergent": 0.23486328125,
+      "compensated": 0.007080078125,
+      "agreement": 0.758056640625
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "push"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.058837890625,
+      "fall_rate": 0.518310546875,
+      "singles": [
+        0.516357421875,
+        0.88818359375
+      ],
+      "predicted": 0.45862019062042236,
+      "weakest": 0.516357421875,
+      "conjunction": 0.46923828125,
+      "emergent": 0.410400390625,
+      "compensated": 0.0,
+      "agreement": 0.589599609375
+    },
+    {
+      "axes": [
+        "payload",
+        "friction"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.337158203125,
+      "fall_rate": 0.310791015625,
+      "singles": [
+        0.8486328125,
+        0.634765625
+      ],
+      "predicted": 0.5386829376220703,
+      "weakest": 0.634765625,
+      "conjunction": 0.5537109375,
+      "emergent": 0.265625,
+      "compensated": 0.049072265625,
+      "agreement": 0.685302734375
+    },
+    {
+      "axes": [
+        "payload",
+        "latency"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.309814453125,
+      "fall_rate": 0.3447265625,
+      "singles": [
+        0.8486328125,
+        0.65234375
+      ],
+      "predicted": 0.5536003112792969,
+      "weakest": 0.65234375,
+      "conjunction": 0.589111328125,
+      "emergent": 0.302978515625,
+      "compensated": 0.023681640625,
+      "agreement": 0.67333984375
+    },
+    {
+      "axes": [
+        "payload",
+        "push"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.169189453125,
+      "fall_rate": 0.423583984375,
+      "singles": [
+        0.8486328125,
+        0.88818359375
+      ],
+      "predicted": 0.7537417411804199,
+      "weakest": 0.8486328125,
+      "conjunction": 0.765869140625,
+      "emergent": 0.600830078125,
+      "compensated": 0.004150390625,
+      "agreement": 0.39501953125
+    },
+    {
+      "axes": [
+        "friction",
+        "latency"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.128662109375,
+      "fall_rate": 0.437744140625,
+      "singles": [
+        0.634765625,
+        0.65234375
+      ],
+      "predicted": 0.41408538818359375,
+      "weakest": 0.634765625,
+      "conjunction": 0.51708984375,
+      "emergent": 0.39111328125,
+      "compensated": 0.002685546875,
+      "agreement": 0.606201171875
+    },
+    {
+      "axes": [
+        "friction",
+        "push"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.014892578125,
+      "fall_rate": 0.814697265625,
+      "singles": [
+        0.634765625,
+        0.88818359375
+      ],
+      "predicted": 0.5637884140014648,
+      "weakest": 0.634765625,
+      "conjunction": 0.606201171875,
+      "emergent": 0.594482421875,
+      "compensated": 0.003173828125,
+      "agreement": 0.40234375
+    },
+    {
+      "axes": [
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 2,
+      "observed": 0.00146484375,
+      "fall_rate": 0.372802734375,
+      "singles": [
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.5794010162353516,
+      "weakest": 0.65234375,
+      "conjunction": 0.632568359375,
+      "emergent": 0.631103515625,
+      "compensated": 0.0,
+      "agreement": 0.368896484375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "friction"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.220703125,
+      "fall_rate": 0.27587890625,
+      "singles": [
+        0.999267578125,
+        0.8486328125,
+        0.634765625
+      ],
+      "predicted": 0.5382883944548666,
+      "weakest": 0.634765625,
+      "conjunction": 0.5537109375,
+      "emergent": 0.371826171875,
+      "compensated": 0.038818359375,
+      "agreement": 0.58935546875,
+      "pairs_conjunction": 0.232421875,
+      "pairs_emergent": 0.120361328125,
+      "pairs_agreement": 0.77099609375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "latency"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.216064453125,
+      "fall_rate": 0.402587890625,
+      "singles": [
+        0.999267578125,
+        0.8486328125,
+        0.65234375
+      ],
+      "predicted": 0.5531948423013091,
+      "weakest": 0.65234375,
+      "conjunction": 0.589111328125,
+      "emergent": 0.402587890625,
+      "compensated": 0.029541015625,
+      "agreement": 0.56787109375,
+      "pairs_conjunction": 0.23193359375,
+      "pairs_emergent": 0.127197265625,
+      "pairs_agreement": 0.761474609375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.065185546875,
+      "fall_rate": 0.460693359375,
+      "singles": [
+        0.999267578125,
+        0.8486328125,
+        0.88818359375
+      ],
+      "predicted": 0.7531896842410788,
+      "weakest": 0.8486328125,
+      "conjunction": 0.765625,
+      "emergent": 0.7060546875,
+      "compensated": 0.005615234375,
+      "agreement": 0.288330078125,
+      "pairs_conjunction": 0.114501953125,
+      "pairs_emergent": 0.09423828125,
+      "pairs_agreement": 0.86083984375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction",
+        "latency"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.088623046875,
+      "fall_rate": 0.34033203125,
+      "singles": [
+        0.999267578125,
+        0.634765625,
+        0.65234375
+      ],
+      "predicted": 0.4137821029871702,
+      "weakest": 0.634765625,
+      "conjunction": 0.51708984375,
+      "emergent": 0.430908203125,
+      "compensated": 0.00244140625,
+      "agreement": 0.566650390625,
+      "pairs_conjunction": 0.123046875,
+      "pairs_emergent": 0.06787109375,
+      "pairs_agreement": 0.898681640625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.002685546875,
+      "fall_rate": 0.740966796875,
+      "singles": [
+        0.999267578125,
+        0.634765625,
+        0.88818359375
+      ],
+      "predicted": 0.5633754830341786,
+      "weakest": 0.634765625,
+      "conjunction": 0.606201171875,
+      "emergent": 0.603759765625,
+      "compensated": 0.000244140625,
+      "agreement": 0.39599609375,
+      "pairs_conjunction": 0.00927734375,
+      "pairs_emergent": 0.009033203125,
+      "pairs_agreement": 0.988525390625
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.0,
+      "fall_rate": 0.41259765625,
+      "singles": [
+        0.999267578125,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.5789766502566636,
+      "weakest": 0.65234375,
+      "conjunction": 0.632568359375,
+      "emergent": 0.632568359375,
+      "compensated": 0.0,
+      "agreement": 0.367431640625,
+      "pairs_conjunction": 0.00146484375,
+      "pairs_emergent": 0.00146484375,
+      "pairs_agreement": 0.99853515625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "friction"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.324951171875,
+      "fall_rate": 0.2744140625,
+      "singles": [
+        0.9970703125,
+        0.8486328125,
+        0.634765625
+      ],
+      "predicted": 0.5371047649532557,
+      "weakest": 0.634765625,
+      "conjunction": 0.553466796875,
+      "emergent": 0.298583984375,
+      "compensated": 0.070068359375,
+      "agreement": 0.63134765625,
+      "pairs_conjunction": 0.219482421875,
+      "pairs_emergent": 0.06884765625,
+      "pairs_agreement": 0.7568359375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "latency"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.186767578125,
+      "fall_rate": 0.409912109375,
+      "singles": [
+        0.9970703125,
+        0.8486328125,
+        0.65234375
+      ],
+      "predicted": 0.5519784353673458,
+      "weakest": 0.65234375,
+      "conjunction": 0.589111328125,
+      "emergent": 0.42626953125,
+      "compensated": 0.02392578125,
+      "agreement": 0.5498046875,
+      "pairs_conjunction": 0.188720703125,
+      "pairs_emergent": 0.102783203125,
+      "pairs_agreement": 0.79638671875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.083984375,
+      "fall_rate": 0.4765625,
+      "singles": [
+        0.9970703125,
+        0.8486328125,
+        0.88818359375
+      ],
+      "predicted": 0.7515335134230554,
+      "weakest": 0.8486328125,
+      "conjunction": 0.765380859375,
+      "emergent": 0.690673828125,
+      "compensated": 0.00927734375,
+      "agreement": 0.300048828125,
+      "pairs_conjunction": 0.1015625,
+      "pairs_emergent": 0.07763671875,
+      "pairs_agreement": 0.8623046875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction",
+        "latency"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.126953125,
+      "fall_rate": 0.399169921875,
+      "singles": [
+        0.9970703125,
+        0.634765625,
+        0.65234375
+      ],
+      "predicted": 0.4128722473978996,
+      "weakest": 0.634765625,
+      "conjunction": 0.51708984375,
+      "emergent": 0.396728515625,
+      "compensated": 0.006591796875,
+      "agreement": 0.5966796875,
+      "pairs_conjunction": 0.1240234375,
+      "pairs_emergent": 0.05615234375,
+      "pairs_agreement": 0.884765625
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.01513671875,
+      "fall_rate": 0.789794921875,
+      "singles": [
+        0.9970703125,
+        0.634765625,
+        0.88818359375
+      ],
+      "predicted": 0.5621366901323199,
+      "weakest": 0.634765625,
+      "conjunction": 0.606201171875,
+      "emergent": 0.59521484375,
+      "compensated": 0.004150390625,
+      "agreement": 0.400634765625,
+      "pairs_conjunction": 0.009521484375,
+      "pairs_emergent": 0.008544921875,
+      "pairs_agreement": 0.977294921875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.0,
+      "fall_rate": 0.46923828125,
+      "singles": [
+        0.9970703125,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.5777035523205996,
+      "weakest": 0.65234375,
+      "conjunction": 0.632568359375,
+      "emergent": 0.632568359375,
+      "compensated": 0.0,
+      "agreement": 0.367431640625,
+      "pairs_conjunction": 0.0009765625,
+      "pairs_emergent": 0.0009765625,
+      "pairs_agreement": 0.9990234375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "friction"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.018798828125,
+      "fall_rate": 0.336669921875,
+      "singles": [
+        0.516357421875,
+        0.8486328125,
+        0.634765625
+      ],
+      "predicted": 0.27815293287858367,
+      "weakest": 0.516357421875,
+      "conjunction": 0.294921875,
+      "emergent": 0.28369140625,
+      "compensated": 0.007568359375,
+      "agreement": 0.708740234375,
+      "pairs_conjunction": 0.011474609375,
+      "pairs_emergent": 0.009033203125,
+      "pairs_agreement": 0.974609375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "latency"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.01513671875,
+      "fall_rate": 0.5048828125,
+      "singles": [
+        0.516357421875,
+        0.8486328125,
+        0.65234375
+      ],
+      "predicted": 0.2858556294813752,
+      "weakest": 0.516357421875,
+      "conjunction": 0.30908203125,
+      "emergent": 0.297119140625,
+      "compensated": 0.003173828125,
+      "agreement": 0.69970703125,
+      "pairs_conjunction": 0.021728515625,
+      "pairs_emergent": 0.0166015625,
+      "pairs_agreement": 0.973388671875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.0029296875,
+      "fall_rate": 0.76953125,
+      "singles": [
+        0.516357421875,
+        0.8486328125,
+        0.88818359375
+      ],
+      "predicted": 0.38920014223549515,
+      "weakest": 0.516357421875,
+      "conjunction": 0.408203125,
+      "emergent": 0.40576171875,
+      "compensated": 0.00048828125,
+      "agreement": 0.59375,
+      "pairs_conjunction": 0.008544921875,
+      "pairs_emergent": 0.00732421875,
+      "pairs_agreement": 0.990966796875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction",
+        "latency"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.003662109375,
+      "fall_rate": 0.460693359375,
+      "singles": [
+        0.516357421875,
+        0.634765625,
+        0.65234375
+      ],
+      "predicted": 0.21381606347858906,
+      "weakest": 0.516357421875,
+      "conjunction": 0.270263671875,
+      "emergent": 0.266845703125,
+      "compensated": 0.000244140625,
+      "agreement": 0.73291015625,
+      "pairs_conjunction": 0.005126953125,
+      "pairs_emergent": 0.003173828125,
+      "pairs_agreement": 0.9951171875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.000732421875,
+      "fall_rate": 0.845947265625,
+      "singles": [
+        0.516357421875,
+        0.634765625,
+        0.88818359375
+      ],
+      "predicted": 0.29111633193679154,
+      "weakest": 0.516357421875,
+      "conjunction": 0.32080078125,
+      "emergent": 0.320556640625,
+      "compensated": 0.00048828125,
+      "agreement": 0.678955078125,
+      "pairs_conjunction": 0.00146484375,
+      "pairs_emergent": 0.00146484375,
+      "pairs_agreement": 0.997802734375
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.0,
+      "fall_rate": 0.81005859375,
+      "singles": [
+        0.516357421875,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.29917801497504115,
+      "weakest": 0.516357421875,
+      "conjunction": 0.32958984375,
+      "emergent": 0.32958984375,
+      "compensated": 0.0,
+      "agreement": 0.67041015625,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "payload",
+        "friction",
+        "latency"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.006591796875,
+      "fall_rate": 0.55126953125,
+      "singles": [
+        0.8486328125,
+        0.634765625,
+        0.65234375
+      ],
+      "predicted": 0.35140644758939743,
+      "weakest": 0.634765625,
+      "conjunction": 0.463623046875,
+      "emergent": 0.45703125,
+      "compensated": 0.0,
+      "agreement": 0.54296875,
+      "pairs_conjunction": 0.06201171875,
+      "pairs_emergent": 0.058837890625,
+      "pairs_agreement": 0.937744140625
+    },
+    {
+      "axes": [
+        "payload",
+        "friction",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.000732421875,
+      "fall_rate": 0.82421875,
+      "singles": [
+        0.8486328125,
+        0.634765625,
+        0.88818359375
+      ],
+      "predicted": 0.4784493474289775,
+      "weakest": 0.634765625,
+      "conjunction": 0.53125,
+      "emergent": 0.530517578125,
+      "compensated": 0.0,
+      "agreement": 0.469482421875,
+      "pairs_conjunction": 0.004150390625,
+      "pairs_emergent": 0.004150390625,
+      "pairs_agreement": 0.9951171875
+    },
+    {
+      "axes": [
+        "payload",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.0,
+      "fall_rate": 0.759765625,
+      "singles": [
+        0.8486328125,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.49169871397316456,
+      "weakest": 0.65234375,
+      "conjunction": 0.57177734375,
+      "emergent": 0.57177734375,
+      "compensated": 0.0,
+      "agreement": 0.42822265625,
+      "pairs_conjunction": 0.000244140625,
+      "pairs_emergent": 0.000244140625,
+      "pairs_agreement": 0.999755859375
+    },
+    {
+      "axes": [
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 3,
+      "observed": 0.0,
+      "fall_rate": 0.943115234375,
+      "singles": [
+        0.634765625,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.3677838481962681,
+      "weakest": 0.634765625,
+      "conjunction": 0.505615234375,
+      "emergent": 0.505615234375,
+      "compensated": 0.0,
+      "agreement": 0.494384765625,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "friction",
+        "latency"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.00341796875,
+      "fall_rate": 0.47216796875,
+      "singles": [
+        0.999267578125,
+        0.8486328125,
+        0.634765625,
+        0.65234375
+      ],
+      "predicted": 0.3511490698201669,
+      "weakest": 0.634765625,
+      "conjunction": 0.463623046875,
+      "emergent": 0.46044921875,
+      "compensated": 0.000244140625,
+      "agreement": 0.539306640625,
+      "pairs_conjunction": 0.050537109375,
+      "pairs_emergent": 0.04931640625,
+      "pairs_agreement": 0.948486328125
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "friction",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.687744140625,
+      "singles": [
+        0.999267578125,
+        0.8486328125,
+        0.634765625,
+        0.88818359375
+      ],
+      "predicted": 0.47809892066084103,
+      "weakest": 0.634765625,
+      "conjunction": 0.53125,
+      "emergent": 0.53125,
+      "compensated": 0.0,
+      "agreement": 0.46875,
+      "pairs_conjunction": 0.00341796875,
+      "pairs_emergent": 0.00341796875,
+      "pairs_agreement": 0.99658203125
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.779541015625,
+      "singles": [
+        0.999267578125,
+        0.8486328125,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.49133858307914124,
+      "weakest": 0.65234375,
+      "conjunction": 0.57177734375,
+      "emergent": 0.57177734375,
+      "compensated": 0.0,
+      "agreement": 0.42822265625,
+      "pairs_conjunction": 0.000244140625,
+      "pairs_emergent": 0.000244140625,
+      "pairs_agreement": 0.999755859375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.7568359375,
+      "singles": [
+        0.999267578125,
+        0.634765625,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.36751447526057746,
+      "weakest": 0.634765625,
+      "conjunction": 0.505615234375,
+      "emergent": 0.505615234375,
+      "compensated": 0.0,
+      "agreement": 0.494384765625,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "friction",
+        "latency"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.009521484375,
+      "fall_rate": 0.522705078125,
+      "singles": [
+        0.9970703125,
+        0.8486328125,
+        0.634765625,
+        0.65234375
+      ],
+      "predicted": 0.35037693651247537,
+      "weakest": 0.634765625,
+      "conjunction": 0.463623046875,
+      "emergent": 0.455078125,
+      "compensated": 0.0009765625,
+      "agreement": 0.5439453125,
+      "pairs_conjunction": 0.0498046875,
+      "pairs_emergent": 0.046630859375,
+      "pairs_agreement": 0.947021484375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "friction",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.001953125,
+      "fall_rate": 0.7705078125,
+      "singles": [
+        0.9970703125,
+        0.8486328125,
+        0.634765625,
+        0.88818359375
+      ],
+      "predicted": 0.47704764035643166,
+      "weakest": 0.634765625,
+      "conjunction": 0.53125,
+      "emergent": 0.529296875,
+      "compensated": 0.0,
+      "agreement": 0.470703125,
+      "pairs_conjunction": 0.0029296875,
+      "pairs_emergent": 0.0029296875,
+      "pairs_agreement": 0.9951171875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.822021484375,
+      "singles": [
+        0.9970703125,
+        0.8486328125,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.4902581903970713,
+      "weakest": 0.65234375,
+      "conjunction": 0.57177734375,
+      "emergent": 0.57177734375,
+      "compensated": 0.0,
+      "agreement": 0.42822265625,
+      "pairs_conjunction": 0.000244140625,
+      "pairs_emergent": 0.000244140625,
+      "pairs_agreement": 0.999755859375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.868896484375,
+      "singles": [
+        0.9970703125,
+        0.634765625,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.3667063564535056,
+      "weakest": 0.634765625,
+      "conjunction": 0.505615234375,
+      "emergent": 0.505615234375,
+      "compensated": 0.0,
+      "agreement": 0.494384765625,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "friction",
+        "latency"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.00048828125,
+      "fall_rate": 0.5078125,
+      "singles": [
+        0.516357421875,
+        0.8486328125,
+        0.634765625,
+        0.65234375
+      ],
+      "predicted": 0.18145132730751357,
+      "weakest": 0.516357421875,
+      "conjunction": 0.2451171875,
+      "emergent": 0.2451171875,
+      "compensated": 0.00048828125,
+      "agreement": 0.75439453125,
+      "pairs_conjunction": 0.00146484375,
+      "pairs_emergent": 0.00146484375,
+      "pairs_agreement": 0.998046875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "friction",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.72802734375,
+      "singles": [
+        0.516357421875,
+        0.8486328125,
+        0.634765625,
+        0.88818359375
+      ],
+      "predicted": 0.24705087153620298,
+      "weakest": 0.516357421875,
+      "conjunction": 0.284912109375,
+      "emergent": 0.284912109375,
+      "compensated": 0.0,
+      "agreement": 0.715087890625,
+      "pairs_conjunction": 0.00048828125,
+      "pairs_emergent": 0.00048828125,
+      "pairs_agreement": 0.99951171875
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.900390625,
+      "singles": [
+        0.516357421875,
+        0.8486328125,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.2538922802864363,
+      "weakest": 0.516357421875,
+      "conjunction": 0.30078125,
+      "emergent": 0.30078125,
+      "compensated": 0.0,
+      "agreement": 0.69921875,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.884765625,
+      "singles": [
+        0.516357421875,
+        0.634765625,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.18990791966189136,
+      "weakest": 0.516357421875,
+      "conjunction": 0.26513671875,
+      "emergent": 0.26513671875,
+      "compensated": 0.0,
+      "agreement": 0.73486328125,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "payload",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 4,
+      "observed": 0.0,
+      "fall_rate": 0.791259765625,
+      "singles": [
+        0.8486328125,
+        0.634765625,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.31211344148687203,
+      "weakest": 0.634765625,
+      "conjunction": 0.453857421875,
+      "emergent": 0.453857421875,
+      "compensated": 0.0,
+      "agreement": 0.546142578125,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 5,
+      "observed": 0.0,
+      "fall_rate": 0.714111328125,
+      "singles": [
+        0.999267578125,
+        0.8486328125,
+        0.634765625,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.3118848427748455,
+      "weakest": 0.634765625,
+      "conjunction": 0.453857421875,
+      "emergent": 0.453857421875,
+      "compensated": 0.0,
+      "agreement": 0.546142578125,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 5,
+      "observed": 0.0,
+      "fall_rate": 0.78271484375,
+      "singles": [
+        0.9970703125,
+        0.8486328125,
+        0.634765625,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.31119904663876596,
+      "weakest": 0.634765625,
+      "conjunction": 0.453857421875,
+      "emergent": 0.453857421875,
+      "compensated": 0.0,
+      "agreement": 0.546142578125,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload",
+        "friction",
+        "latency",
+        "push"
+      ],
+      "level": 3,
+      "count": 5,
+      "observed": 0.0,
+      "fall_rate": 0.75244140625,
+      "singles": [
+        0.516357421875,
+        0.8486328125,
+        0.634765625,
+        0.65234375,
+        0.88818359375
+      ],
+      "predicted": 0.1611620919786949,
+      "weakest": 0.516357421875,
+      "conjunction": 0.240478515625,
+      "emergent": 0.240478515625,
+      "compensated": 0.0,
+      "agreement": 0.759521484375,
+      "pairs_conjunction": 0.0,
+      "pairs_emergent": 0.0,
+      "pairs_agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.335205078125,
+      "fall_rate": 0.2783203125,
+      "singles": [
+        0.98828125,
+        0.6474609375
+      ],
+      "predicted": 0.6398735046386719,
+      "weakest": 0.6474609375,
+      "conjunction": 0.642822265625,
+      "emergent": 0.406005859375,
+      "compensated": 0.098388671875,
+      "agreement": 0.49560546875
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.059326171875,
+      "fall_rate": 0.28857421875,
+      "singles": [
+        0.98828125,
+        0.254638671875
+      ],
+      "predicted": 0.25165462493896484,
+      "weakest": 0.254638671875,
+      "conjunction": 0.25439453125,
+      "emergent": 0.19921875,
+      "compensated": 0.004150390625,
+      "agreement": 0.796630859375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "latency"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.1298828125,
+      "fall_rate": 0.467529296875,
+      "singles": [
+        0.98828125,
+        0.271728515625
+      ],
+      "predicted": 0.26854419708251953,
+      "weakest": 0.271728515625,
+      "conjunction": 0.271484375,
+      "emergent": 0.16552734375,
+      "compensated": 0.02392578125,
+      "agreement": 0.810546875
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "push"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.002197265625,
+      "fall_rate": 0.39794921875,
+      "singles": [
+        0.98828125,
+        0.224609375
+      ],
+      "predicted": 0.22197723388671875,
+      "weakest": 0.224609375,
+      "conjunction": 0.22412109375,
+      "emergent": 0.222900390625,
+      "compensated": 0.0009765625,
+      "agreement": 0.776123046875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.380126953125,
+      "fall_rate": 0.234375,
+      "singles": [
+        0.96923828125,
+        0.6474609375
+      ],
+      "predicted": 0.6275439262390137,
+      "weakest": 0.6474609375,
+      "conjunction": 0.63525390625,
+      "emergent": 0.369384765625,
+      "compensated": 0.1142578125,
+      "agreement": 0.516357421875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.213134765625,
+      "fall_rate": 0.342529296875,
+      "singles": [
+        0.96923828125,
+        0.254638671875
+      ],
+      "predicted": 0.24680554866790771,
+      "weakest": 0.254638671875,
+      "conjunction": 0.254638671875,
+      "emergent": 0.085693359375,
+      "compensated": 0.044189453125,
+      "agreement": 0.8701171875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "latency"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.130126953125,
+      "fall_rate": 0.396728515625,
+      "singles": [
+        0.96923828125,
+        0.271728515625
+      ],
+      "predicted": 0.26336967945098877,
+      "weakest": 0.271728515625,
+      "conjunction": 0.271728515625,
+      "emergent": 0.167724609375,
+      "compensated": 0.026123046875,
+      "agreement": 0.80615234375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "push"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.0244140625,
+      "fall_rate": 0.288330078125,
+      "singles": [
+        0.96923828125,
+        0.224609375
+      ],
+      "predicted": 0.21770000457763672,
+      "weakest": 0.224609375,
+      "conjunction": 0.2236328125,
+      "emergent": 0.211669921875,
+      "compensated": 0.012451171875,
+      "agreement": 0.77587890625
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.000732421875,
+      "fall_rate": 0.5,
+      "singles": [
+        0.09033203125,
+        0.6474609375
+      ],
+      "predicted": 0.0584864616394043,
+      "weakest": 0.09033203125,
+      "conjunction": 0.066162109375,
+      "emergent": 0.065673828125,
+      "compensated": 0.000244140625,
+      "agreement": 0.93408203125
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.000244140625,
+      "fall_rate": 0.33447265625,
+      "singles": [
+        0.09033203125,
+        0.254638671875
+      ],
+      "predicted": 0.023002028465270996,
+      "weakest": 0.09033203125,
+      "conjunction": 0.045654296875,
+      "emergent": 0.045654296875,
+      "compensated": 0.000244140625,
+      "agreement": 0.9541015625
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "latency"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.891357421875,
+      "singles": [
+        0.09033203125,
+        0.271728515625
+      ],
+      "predicted": 0.024545788764953613,
+      "weakest": 0.09033203125,
+      "conjunction": 0.02685546875,
+      "emergent": 0.02685546875,
+      "compensated": 0.0,
+      "agreement": 0.97314453125
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "push"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.89892578125,
+      "singles": [
+        0.09033203125,
+        0.224609375
+      ],
+      "predicted": 0.02028942108154297,
+      "weakest": 0.09033203125,
+      "conjunction": 0.03662109375,
+      "emergent": 0.03662109375,
+      "compensated": 0.0,
+      "agreement": 0.96337890625
+    },
+    {
+      "axes": [
+        "payload",
+        "friction"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.029541015625,
+      "fall_rate": 0.375,
+      "singles": [
+        0.6474609375,
+        0.254638671875
+      ],
+      "predicted": 0.16486859321594238,
+      "weakest": 0.254638671875,
+      "conjunction": 0.18701171875,
+      "emergent": 0.161865234375,
+      "compensated": 0.00439453125,
+      "agreement": 0.833740234375
+    },
+    {
+      "axes": [
+        "payload",
+        "latency"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.050537109375,
+      "fall_rate": 0.5341796875,
+      "singles": [
+        0.6474609375,
+        0.271728515625
+      ],
+      "predicted": 0.1759335994720459,
+      "weakest": 0.271728515625,
+      "conjunction": 0.20751953125,
+      "emergent": 0.16650390625,
+      "compensated": 0.009521484375,
+      "agreement": 0.823974609375
+    },
+    {
+      "axes": [
+        "payload",
+        "push"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.002685546875,
+      "fall_rate": 0.720458984375,
+      "singles": [
+        0.6474609375,
+        0.224609375
+      ],
+      "predicted": 0.14542579650878906,
+      "weakest": 0.224609375,
+      "conjunction": 0.164306640625,
+      "emergent": 0.163330078125,
+      "compensated": 0.001708984375,
+      "agreement": 0.8349609375
+    },
+    {
+      "axes": [
+        "friction",
+        "latency"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.000732421875,
+      "fall_rate": 0.616943359375,
+      "singles": [
+        0.254638671875,
+        0.271728515625
+      ],
+      "predicted": 0.06919258832931519,
+      "weakest": 0.254638671875,
+      "conjunction": 0.10546875,
+      "emergent": 0.105224609375,
+      "compensated": 0.00048828125,
+      "agreement": 0.894287109375
+    },
+    {
+      "axes": [
+        "friction",
+        "push"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.9296875,
+      "singles": [
+        0.254638671875,
+        0.224609375
+      ],
+      "predicted": 0.05719423294067383,
+      "weakest": 0.224609375,
+      "conjunction": 0.10693359375,
+      "emergent": 0.10693359375,
+      "compensated": 0.0,
+      "agreement": 0.89306640625
+    },
+    {
+      "axes": [
+        "latency",
+        "push"
+      ],
+      "level": 4,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.95654296875,
+      "singles": [
+        0.271728515625,
+        0.224609375
+      ],
+      "predicted": 0.061032772064208984,
+      "weakest": 0.224609375,
+      "conjunction": 0.1201171875,
+      "emergent": 0.1201171875,
+      "compensated": 0.0,
+      "agreement": 0.8798828125
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "payload"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.02001953125,
+      "fall_rate": 0.647216796875,
+      "singles": [
+        0.183837890625,
+        0.427978515625
+      ],
+      "predicted": 0.0786786675453186,
+      "weakest": 0.183837890625,
+      "conjunction": 0.071044921875,
+      "emergent": 0.06689453125,
+      "compensated": 0.015869140625,
+      "agreement": 0.917236328125
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "friction"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.149169921875,
+      "singles": [
+        0.183837890625,
+        0.010009765625
+      ],
+      "predicted": 0.0018401741981506348,
+      "weakest": 0.010009765625,
+      "conjunction": 0.0009765625,
+      "emergent": 0.0009765625,
+      "compensated": 0.0,
+      "agreement": 0.9990234375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "latency"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.9892578125,
+      "singles": [
+        0.183837890625,
+        0.004638671875
+      ],
+      "predicted": 0.0008527636528015137,
+      "weakest": 0.004638671875,
+      "conjunction": 0.000244140625,
+      "emergent": 0.000244140625,
+      "compensated": 0.0,
+      "agreement": 0.999755859375
+    },
+    {
+      "axes": [
+        "motor_hip",
+        "push"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.994384765625,
+      "singles": [
+        0.183837890625,
+        0.0
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "payload"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.017578125,
+      "fall_rate": 0.4990234375,
+      "singles": [
+        0.18017578125,
+        0.427978515625
+      ],
+      "predicted": 0.07711136341094971,
+      "weakest": 0.18017578125,
+      "conjunction": 0.084228515625,
+      "emergent": 0.07861328125,
+      "compensated": 0.011962890625,
+      "agreement": 0.909423828125
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "friction"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.304443359375,
+      "singles": [
+        0.18017578125,
+        0.010009765625
+      ],
+      "predicted": 0.0018035173416137695,
+      "weakest": 0.010009765625,
+      "conjunction": 0.001220703125,
+      "emergent": 0.001220703125,
+      "compensated": 0.0,
+      "agreement": 0.998779296875
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "latency"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.7216796875,
+      "singles": [
+        0.18017578125,
+        0.004638671875
+      ],
+      "predicted": 0.0008357763290405273,
+      "weakest": 0.004638671875,
+      "conjunction": 0.002197265625,
+      "emergent": 0.002197265625,
+      "compensated": 0.0,
+      "agreement": 0.997802734375
+    },
+    {
+      "axes": [
+        "motor_thigh",
+        "push"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.869873046875,
+      "singles": [
+        0.18017578125,
+        0.0
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "payload"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.40380859375,
+      "singles": [
+        0.0,
+        0.427978515625
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "friction"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.1650390625,
+      "singles": [
+        0.0,
+        0.010009765625
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "latency"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.930419921875,
+      "singles": [
+        0.0,
+        0.004638671875
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "motor_calf",
+        "push"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.922119140625,
+      "singles": [
+        0.0,
+        0.0
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "payload",
+        "friction"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.3564453125,
+      "singles": [
+        0.427978515625,
+        0.010009765625
+      ],
+      "predicted": 0.00428396463394165,
+      "weakest": 0.010009765625,
+      "conjunction": 0.005615234375,
+      "emergent": 0.005615234375,
+      "compensated": 0.0,
+      "agreement": 0.994384765625
+    },
+    {
+      "axes": [
+        "payload",
+        "latency"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.914306640625,
+      "singles": [
+        0.427978515625,
+        0.004638671875
+      ],
+      "predicted": 0.0019852519035339355,
+      "weakest": 0.004638671875,
+      "conjunction": 0.002197265625,
+      "emergent": 0.002197265625,
+      "compensated": 0.0,
+      "agreement": 0.997802734375
+    },
+    {
+      "axes": [
+        "payload",
+        "push"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.916015625,
+      "singles": [
+        0.427978515625,
+        0.0
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "friction",
+        "latency"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.926513671875,
+      "singles": [
+        0.010009765625,
+        0.004638671875
+      ],
+      "predicted": 4.64320182800293e-05,
+      "weakest": 0.004638671875,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "friction",
+        "push"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 0.90771484375,
+      "singles": [
+        0.010009765625,
+        0.0
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    },
+    {
+      "axes": [
+        "latency",
+        "push"
+      ],
+      "level": 5,
+      "count": 2,
+      "observed": 0.0,
+      "fall_rate": 1.0,
+      "singles": [
+        0.004638671875,
+        0.0
+      ],
+      "predicted": 0.0,
+      "weakest": 0.0,
+      "conjunction": 0.0,
+      "emergent": 0.0,
+      "compensated": 0.0,
+      "agreement": 1.0
+    }
+  ],
+  "train_seed": 2,
+  "gpu": "A10",
+  "cost_usd": 1.4590829993991816
+}
