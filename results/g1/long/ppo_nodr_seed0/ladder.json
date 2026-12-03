@@ -1,0 +1,657 @@
+{
+  "ladder": "v1",
+  "robot": "g1",
+  "task": "FaultLadder-Eval-Unitree-G1",
+  "agent": "ppo",
+  "baseline": "g1_nodr",
+  "checkpoint": "/runs/FaultLadder-NoDR-Unitree-G1/seed0/model_14999.pt",
+  "checkpoint_sha256": "2680bd18bc094728af1019337c33913da920afcd190dbfa2f21cd8d5107b23e4",
+  "seed": 0,
+  "episodes_per_cell": 4096,
+  "episode_seconds": 10.0,
+  "scored_seconds": 8.0,
+  "tolerances": {
+    "lin": 0.25,
+    "ang": 0.5
+  },
+  "device": "cuda:0",
+  "versions": {
+    "mjlab": "1.6.0",
+    "mujoco": "3.11.0",
+    "mujoco-warp": "3.11.0"
+  },
+  "wall_seconds": 1113.122235875,
+  "scores": {
+    "faultladder": 0.0,
+    "fault": 0.0,
+    "shift": 0.0,
+    "nominal": 0.0,
+    "axes": {
+      "motor_hip": 0.0,
+      "motor_thigh": 0.0,
+      "motor_calf": 0.0,
+      "payload": 0.0,
+      "friction": 0.0,
+      "latency": 0.0,
+      "push": 0.0
+    },
+    "fall_rate": 0.4626953125
+  },
+  "cells": [
+    {
+      "axis": "nominal",
+      "level": 0,
+      "value": 0.0,
+      "score": 0.0,
+      "fall_rate": 0.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.07958984375
+      },
+      "mean_lin_err": 0.8385757207870483,
+      "mean_ang_err": 0.2015642523765564
+    },
+    {
+      "axis": "motor_hip",
+      "level": 1,
+      "value": 0.8,
+      "score": 0.0,
+      "fall_rate": 0.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.07958984375
+      },
+      "mean_lin_err": 0.8384402990341187,
+      "mean_ang_err": 0.20476141571998596
+    },
+    {
+      "axis": "motor_hip",
+      "level": 2,
+      "value": 0.6,
+      "score": 0.0,
+      "fall_rate": 0.00341796875,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.07958984375
+      },
+      "mean_lin_err": 0.8384605646133423,
+      "mean_ang_err": 0.19205456972122192
+    },
+    {
+      "axis": "motor_hip",
+      "level": 3,
+      "value": 0.4,
+      "score": 0.0,
+      "fall_rate": 0.102294921875,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.072021484375
+      },
+      "mean_lin_err": 0.8373273015022278,
+      "mean_ang_err": 0.18134093284606934
+    },
+    {
+      "axis": "motor_hip",
+      "level": 4,
+      "value": 0.2,
+      "score": 0.0,
+      "fall_rate": 0.297607421875,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.000244140625,
+        "2": 0.0576171875
+      },
+      "mean_lin_err": 0.8308500647544861,
+      "mean_ang_err": 0.19806671142578125
+    },
+    {
+      "axis": "motor_hip",
+      "level": 5,
+      "value": 0.0,
+      "score": 0.0,
+      "fall_rate": 0.78076171875,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.021484375
+      },
+      "mean_lin_err": 0.801662027835846,
+      "mean_ang_err": 0.21538174152374268
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 1,
+      "value": 0.8,
+      "score": 0.0,
+      "fall_rate": 0.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.079833984375
+      },
+      "mean_lin_err": 0.8386133909225464,
+      "mean_ang_err": 0.20698490738868713
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 2,
+      "value": 0.6,
+      "score": 0.0,
+      "fall_rate": 0.014892578125,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.077392578125
+      },
+      "mean_lin_err": 0.8374789953231812,
+      "mean_ang_err": 0.21033720672130585
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 3,
+      "value": 0.4,
+      "score": 0.0,
+      "fall_rate": 0.99853515625,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.000244140625
+      },
+      "mean_lin_err": 0.864342451095581,
+      "mean_ang_err": 0.3022591769695282
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 4,
+      "value": 0.2,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    },
+    {
+      "axis": "motor_thigh",
+      "level": 5,
+      "value": 0.0,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    },
+    {
+      "axis": "motor_calf",
+      "level": 1,
+      "value": 0.8,
+      "score": 0.0,
+      "fall_rate": 0.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.079345703125
+      },
+      "mean_lin_err": 0.8385593891143799,
+      "mean_ang_err": 0.20253430306911469
+    },
+    {
+      "axis": "motor_calf",
+      "level": 2,
+      "value": 0.6,
+      "score": 0.0,
+      "fall_rate": 0.000244140625,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.080322265625
+      },
+      "mean_lin_err": 0.8385037779808044,
+      "mean_ang_err": 0.20373156666755676
+    },
+    {
+      "axis": "motor_calf",
+      "level": 3,
+      "value": 0.4,
+      "score": 0.0,
+      "fall_rate": 0.137939453125,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.068115234375
+      },
+      "mean_lin_err": 0.843217670917511,
+      "mean_ang_err": 0.2119545042514801
+    },
+    {
+      "axis": "motor_calf",
+      "level": 4,
+      "value": 0.2,
+      "score": 0.0,
+      "fall_rate": 0.476806640625,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.04052734375
+      },
+      "mean_lin_err": 0.8416184782981873,
+      "mean_ang_err": 0.20285813510417938
+    },
+    {
+      "axis": "motor_calf",
+      "level": 5,
+      "value": 0.0,
+      "score": 0.0,
+      "fall_rate": 0.501953125,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.038818359375
+      },
+      "mean_lin_err": 0.842892587184906,
+      "mean_ang_err": 0.201048344373703
+    },
+    {
+      "axis": "payload",
+      "level": 1,
+      "value": 0.12,
+      "score": 0.0,
+      "fall_rate": 0.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.000244140625,
+        "2": 0.079833984375
+      },
+      "mean_lin_err": 0.8375018835067749,
+      "mean_ang_err": 0.18926291167736053
+    },
+    {
+      "axis": "payload",
+      "level": 2,
+      "value": 0.24,
+      "score": 0.0,
+      "fall_rate": 0.15869140625,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.00146484375,
+        "2": 0.0693359375
+      },
+      "mean_lin_err": 0.8321393132209778,
+      "mean_ang_err": 0.17972220480442047
+    },
+    {
+      "axis": "payload",
+      "level": 3,
+      "value": 0.36,
+      "score": 0.0,
+      "fall_rate": 0.831787109375,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.01416015625
+      },
+      "mean_lin_err": 0.8371672630310059,
+      "mean_ang_err": 0.23811036348342896
+    },
+    {
+      "axis": "payload",
+      "level": 4,
+      "value": 0.48,
+      "score": 0.0,
+      "fall_rate": 0.997314453125,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.000244140625
+      },
+      "mean_lin_err": 0.747681200504303,
+      "mean_ang_err": 0.2859627306461334
+    },
+    {
+      "axis": "payload",
+      "level": 5,
+      "value": 0.6,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    },
+    {
+      "axis": "friction",
+      "level": 1,
+      "value": 0.6,
+      "score": 0.0,
+      "fall_rate": 0.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.079833984375
+      },
+      "mean_lin_err": 0.8385652303695679,
+      "mean_ang_err": 0.20156708359718323
+    },
+    {
+      "axis": "friction",
+      "level": 2,
+      "value": 0.45,
+      "score": 0.0,
+      "fall_rate": 0.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0791015625
+      },
+      "mean_lin_err": 0.8385223150253296,
+      "mean_ang_err": 0.16006554663181305
+    },
+    {
+      "axis": "friction",
+      "level": 3,
+      "value": 0.3,
+      "score": 0.0,
+      "fall_rate": 0.000244140625,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.000244140625,
+        "2": 0.079345703125
+      },
+      "mean_lin_err": 0.8375699520111084,
+      "mean_ang_err": 0.11856760084629059
+    },
+    {
+      "axis": "friction",
+      "level": 4,
+      "value": 0.2,
+      "score": 0.0,
+      "fall_rate": 0.0009765625,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.00048828125,
+        "2": 0.078125
+      },
+      "mean_lin_err": 0.8370365500450134,
+      "mean_ang_err": 0.1012001484632492
+    },
+    {
+      "axis": "friction",
+      "level": 5,
+      "value": 0.1,
+      "score": 0.0,
+      "fall_rate": 0.01025390625,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.000732421875,
+        "2": 0.07861328125
+      },
+      "mean_lin_err": 0.8342968821525574,
+      "mean_ang_err": 0.09982025623321533
+    },
+    {
+      "axis": "latency",
+      "level": 1,
+      "value": 0.5,
+      "score": 0.0,
+      "fall_rate": 0.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.080322265625
+      },
+      "mean_lin_err": 0.8386207818984985,
+      "mean_ang_err": 0.19723673164844513
+    },
+    {
+      "axis": "latency",
+      "level": 2,
+      "value": 1,
+      "score": 0.0,
+      "fall_rate": 0.011474609375,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.076904296875
+      },
+      "mean_lin_err": 0.8390868306159973,
+      "mean_ang_err": 0.20262500643730164
+    },
+    {
+      "axis": "latency",
+      "level": 3,
+      "value": 2,
+      "score": 0.0,
+      "fall_rate": 0.989501953125,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.000244140625
+      },
+      "mean_lin_err": 0.8093387484550476,
+      "mean_ang_err": 0.20179928839206696
+    },
+    {
+      "axis": "latency",
+      "level": 4,
+      "value": 3,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    },
+    {
+      "axis": "latency",
+      "level": 5,
+      "value": 5,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    },
+    {
+      "axis": "push",
+      "level": 1,
+      "value": 0.5,
+      "score": 0.0,
+      "fall_rate": 0.879638671875,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.00048828125,
+        "2": 0.00537109375
+      },
+      "mean_lin_err": 0.9024774432182312,
+      "mean_ang_err": 0.1886274814605713
+    },
+    {
+      "axis": "push",
+      "level": 2,
+      "value": 0.75,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    },
+    {
+      "axis": "push",
+      "level": 3,
+      "value": 1.0,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    },
+    {
+      "axis": "push",
+      "level": 4,
+      "value": 1.25,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    },
+    {
+      "axis": "push",
+      "level": 5,
+      "value": 1.5,
+      "score": 0.0,
+      "fall_rate": 1.0,
+      "episodes": 4096,
+      "by_tolerance": {
+        "0.5": 0.0,
+        "0.75": 0.0,
+        "1": 0.0,
+        "1.5": 0.0,
+        "2": 0.0
+      },
+      "mean_lin_err": null,
+      "mean_ang_err": null
+    }
+  ],
+  "train_seed": 0,
+  "gpu": "L4",
+  "cost_usd": 0.34497884334237994
+}
