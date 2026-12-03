@@ -171,6 +171,47 @@ setup, command, result, reading, limits.
   adding the same `train_seed`, `gpu` and `cost_usd` fields the launch command
   adds; seed 2 was launched separately. No job was run twice.
 
+## 9. G1 strengthening (2026-12-02 to 2026-12-03)
+
+- Questions: do the G1 results hold with more seeds, does a recurrent policy
+  help there as on the Go1, and does the no-randomisation policy learn to walk
+  if trained three times longer?
+- Runs (4,096 envs, 5,000 iterations unless stated): wide and one-axis seeds 3
+  and 4 (L4, about 2 h each, $9.47); recurrent seeds 0 to 2 (A10, 8,500 s each,
+  $10.07); no-randomisation seed 0 extended from 5,000 to 15,000 iterations.
+  Commands: `modal_app.py::baselines --robot g1 --names wide,single --seeds 3,4
+  --iterations 5000`, `--names recurrent --seeds 0,1,2`, and `--names nodr
+  --seeds 0 --iterations 15000`; tracks with `modal_app.py::tracks --robot g1`.
+  Scoring cost $7.45.
+- Ladder: recurrent 0.773 ± 0.018 (3 seeds), between wide and privileged
+  (0.808); wide 0.690 ± 0.016 and one-axis 0.715 ± 0.004 with five seeds
+  (0.689 ± 0.038 and 0.713 ± 0.004 with three). The extra seeds halve wide's
+  interval and move no mean by more than 0.002.
+- Compound: recurrent 0.862 against 0.925 predicted, interaction -0.063 ±
+  0.016; wide -0.059 ± 0.010; one-axis -0.125 ± 0.004 (five seeds). The
+  one-axis shortfall is twice wide's and the intervals no longer come close.
+  Paired: recurrent emergent 0.081, compensated 0.018; wide 0.102 / 0.042;
+  one-axis 0.148 / 0.022. Onset is null again (gaps of 0.005 to 0.013).
+- No-randomisation at 15,000 iterations: still 0.000. On the nominal cell no
+  robot falls, the mean velocity error is 0.84 m/s and the yaw error 0.20
+  rad/s: the policy stands and does not follow the command. Longer training
+  does not fix it, so it is a local optimum of that setup, not a budget
+  problem. Result kept in `results/g1/long/`, outside the leaderboard.
+- Gates: unchanged. G4 still fails on the ankle axis, G3 still passes
+  trivially. The G1 stays experimental.
+- Dead ends: (1) three recurrent G1 runs launched together ran out of GPU
+  memory on one A10 container (Warp CUDA error 2) and the retry restarted
+  seed 1 from scratch; (2) `baselines` spawns the scoring after the training
+  from the same detached app, and when the launching machine had lost its
+  connection the app had already stopped ("The app is stopped or disabled"),
+  so the scoring was run with `modal_app.py::ladder` and `::tracks`; (3)
+  `train.json` has no entry for attempts that were killed, so about 8,600
+  iterations of the long no-randomisation run (about $4.50 on an L4 by its
+  measured rate) and the failed recurrent attempts are missing from the
+  recorded cost.
+- Not done: recurrent G1 and seeds 3 and 4 under stacked faults; five seeds
+  for default and privileged.
+
 ## Prior work and what is claimed
 
 - RoboGauge: locomotion robustness over terrain, payload, friction and delay;
@@ -208,7 +249,8 @@ setup, command, result, reading, limits.
 - Onset track: null (section 3). Teacher-student: dropped (section 2).
 - Paired-fault training baseline: redundant with wide (section 6).
 - Non-PPO baseline: not done; rsl-rl ships PPO only.
-- G1 no-randomisation at 5,000 iterations: never learned to track commands.
+- G1 no-randomisation: never learned to track commands, at 5,000 or 15,000
+  iterations (section 9).
 - No hardware, one simulator, PPO only, no locked-joint or sensor faults.
 - An early release video showed only a failing policy; replaced by a
   three-panel comparison (no fault, fault, wide policy under the same fault).

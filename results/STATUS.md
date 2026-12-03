@@ -114,6 +114,18 @@
 - Spend: $49.62 at list prices.
 - `docs/research_log.md` now records every experiment, command, cost and
   dead end; keep it current.
-- Running: G1 strengthening (wide and one-axis seeds 3 and 4 trained and
-  scored on the ladder, not yet on the tracks; recurrent G1 and a
-  15,000-iteration no-randomisation run in progress).
+
+## G1 strengthening (2026-12-03)
+
+- G1 wide and one-axis now have five seeds; a recurrent G1 baseline has three
+  (0.773 ± 0.018). All are scored on the ladder and the tracks; reports in
+  `results/g1/` regenerated.
+- G1 no-randomisation trained to 15,000 iterations still scores 0 (stands,
+  does not walk): `results/g1/long/`. G4 still fails; G1 stays experimental.
+- Not done: recurrent G1 and seeds 3 and 4 under stacked faults; a non-PPO
+  baseline.
+- Spend: about $31.50 (training $19.54 recorded plus about $4.50 not recorded
+  by killed attempts, scoring $7.45). Modal credits are nearly used up; check
+  the balance before launching anything.
+- Next: paper draft when the owner asks; otherwise ladder v2 fault types or a
+  non-PPO baseline, both of which need more credits.

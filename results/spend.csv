@@ -28,3 +28,6 @@ date,phase,job,gpu,seconds,cost_usd,note
 2026-12-02,6,ONNX export of the release checkpoint scored on the ladder,A10,736,0.29,in-job cost
 2026-12-02,6,stacked faults: Go1 x18 (pilot included),A10,,22.56,in-job cost summed
 2026-12-02,6,stacked faults: G1 x12,A10,,27.06,in-job cost summed
+2026-12-03,6,G1 wide and single seeds 3-4 and recurrent x3: train,L4/A10,,19.54,train.json summed; killed attempts not recorded
+2026-12-03,6,G1 no-randomisation seed 0 extended to 15000 iterations,L4,,5.23,0.73 recorded plus about 4.50 estimated for killed attempts
+2026-12-03,6,G1 ladder and tracks for the new runs,A10,,7.45,in-job cost summed
