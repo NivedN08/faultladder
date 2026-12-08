@@ -9,33 +9,34 @@ Predicted is the success expected if the two faults hurt independently, from the
 | Policy | Seeds | Compound | Predicted | Interaction |
 | --- | --- | --- | --- | --- |
 | PPO privileged | 3 | 0.878 ± 0.008 | 0.960 ± 0.020 | -0.082 ± 0.015 |
-| PPO wide, one axis at a time | 3 | 0.709 ± 0.021 | 0.834 ± 0.030 | -0.126 ± 0.010 |
-| PPO wide | 3 | 0.704 ± 0.036 | 0.762 ± 0.059 | -0.059 ± 0.024 |
+| PPO wide, recurrent | 3 | 0.862 ± 0.036 | 0.925 ± 0.052 | -0.063 ± 0.016 |
+| PPO wide, one axis at a time | 5 | 0.711 ± 0.008 | 0.836 ± 0.011 | -0.125 ± 0.004 |
+| PPO wide | 5 | 0.707 ± 0.015 | 0.766 ± 0.024 | -0.059 ± 0.010 |
 | PPO default | 3 | 0.382 ± 0.085 | 0.493 ± 0.092 | -0.111 ± 0.040 |
 | PPO no randomisation | 3 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |
 
 ### Interaction per pair (compound minus predicted, both levels)
 
-| Pair | PPO privileged | PPO wide, one axis at a time | PPO wide | PPO default | PPO no randomisation |
-| --- | --- | --- | --- | --- | --- |
-| motor_thigh + payload | -0.102 | -0.361 | -0.368 | -0.381 | +0.000 |
-| latency + push | -0.280 | -0.232 | -0.120 | -0.158 | +0.000 |
-| motor_hip + push | -0.276 | -0.176 | -0.083 | -0.190 | +0.000 |
-| motor_thigh + push | -0.250 | -0.156 | -0.056 | -0.184 | +0.000 |
-| motor_hip + payload | -0.050 | -0.193 | -0.178 | -0.182 | +0.000 |
-| payload + push | -0.154 | -0.124 | +0.041 | -0.281 | +0.000 |
-| motor_thigh + latency | -0.006 | -0.234 | -0.033 | -0.188 | +0.000 |
-| payload + latency | -0.001 | -0.159 | -0.044 | -0.244 | +0.000 |
-| motor_calf + push | -0.204 | -0.071 | -0.058 | -0.096 | +0.000 |
-| motor_hip + latency | -0.027 | -0.176 | -0.076 | -0.052 | +0.000 |
-| friction + push | -0.107 | -0.108 | -0.023 | -0.067 | +0.000 |
-| motor_calf + latency | -0.016 | -0.045 | -0.016 | -0.059 | +0.000 |
-| motor_calf + payload | -0.002 | -0.032 | -0.019 | -0.051 | +0.000 |
-| motor_hip + friction | -0.006 | -0.054 | +0.014 | -0.041 | +0.000 |
-| motor_thigh + friction | -0.002 | -0.075 | -0.003 | -0.005 | +0.000 |
-| motor_calf + friction | -0.001 | -0.006 | -0.009 | +0.005 | +0.000 |
-| payload + friction | -0.000 | -0.006 | +0.004 | -0.004 | +0.000 |
-| friction + latency | -0.000 | -0.058 | -0.030 | +0.175 | +0.000 |
+| Pair | PPO privileged | PPO wide, recurrent | PPO wide, one axis at a time | PPO wide | PPO default | PPO no randomisation |
+| --- | --- | --- | --- | --- | --- | --- |
+| motor_thigh + payload | -0.102 | -0.077 | -0.364 | -0.355 | -0.381 | +0.000 |
+| latency + push | -0.280 | -0.235 | -0.229 | -0.130 | -0.158 | +0.000 |
+| motor_hip + push | -0.276 | -0.168 | -0.187 | -0.086 | -0.190 | +0.000 |
+| motor_hip + payload | -0.050 | -0.185 | -0.191 | -0.173 | -0.182 | +0.000 |
+| motor_thigh + push | -0.250 | -0.126 | -0.156 | -0.065 | -0.184 | +0.000 |
+| payload + push | -0.154 | -0.041 | -0.127 | +0.024 | -0.281 | +0.000 |
+| motor_calf + push | -0.204 | -0.106 | -0.079 | -0.065 | -0.096 | +0.000 |
+| motor_thigh + latency | -0.006 | -0.009 | -0.239 | -0.031 | -0.188 | +0.000 |
+| payload + latency | -0.001 | -0.002 | -0.150 | -0.046 | -0.244 | +0.000 |
+| friction + push | -0.107 | -0.090 | -0.111 | -0.025 | -0.067 | +0.000 |
+| motor_hip + latency | -0.027 | -0.066 | -0.167 | -0.067 | -0.052 | +0.000 |
+| motor_calf + latency | -0.016 | -0.007 | -0.037 | -0.015 | -0.059 | +0.000 |
+| motor_calf + payload | -0.002 | -0.004 | -0.024 | -0.017 | -0.051 | +0.000 |
+| motor_thigh + friction | -0.002 | -0.002 | -0.070 | -0.000 | -0.005 | +0.000 |
+| motor_hip + friction | -0.006 | +0.003 | -0.052 | +0.019 | -0.041 | +0.000 |
+| motor_calf + friction | -0.001 | -0.004 | -0.006 | -0.008 | +0.005 | +0.000 |
+| payload + friction | -0.000 | -0.000 | -0.006 | +0.008 | -0.004 | +0.000 |
+| friction + latency | -0.000 | -0.008 | -0.057 | -0.027 | +0.175 | +0.000 |
 
 ### Paired episodes
 
@@ -44,8 +45,9 @@ Every cell runs the same episodes (same start state and command). Emergent is th
 | Policy | Seeds | Emergent | Compensated | Repeat flips |
 | --- | --- | --- | --- | --- |
 | PPO privileged | 3 | 0.096 ± 0.008 | 0.013 ± 0.008 | 0.012 ± 0.021 |
-| PPO wide, one axis at a time | 3 | 0.148 ± 0.006 | 0.022 ± 0.010 | 0.016 ± 0.011 |
-| PPO wide | 3 | 0.103 ± 0.019 | 0.043 ± 0.010 | 0.011 ± 0.004 |
+| PPO wide, recurrent | 3 | 0.081 ± 0.009 | 0.018 ± 0.007 | 0.007 ± 0.010 |
+| PPO wide, one axis at a time | 5 | 0.148 ± 0.003 | 0.022 ± 0.003 | 0.019 ± 0.007 |
+| PPO wide | 5 | 0.102 ± 0.007 | 0.042 ± 0.006 | 0.011 ± 0.002 |
 | PPO default | 3 | 0.150 ± 0.030 | 0.036 ± 0.011 | 0.046 ± 0.018 |
 
 ## Onset: a motor fault that starts mid-episode
@@ -55,7 +57,8 @@ The fault appears 5 s into the episode; static is the same cells with the fault 
 | Policy | Seeds | Onset | Static | Gap |
 | --- | --- | --- | --- | --- |
 | PPO privileged | 3 | 0.797 ± 0.019 | 0.788 ± 0.022 | -0.009 ± 0.003 |
-| PPO wide, one axis at a time | 3 | 0.717 ± 0.016 | 0.709 ± 0.017 | -0.009 ± 0.002 |
-| PPO wide | 3 | 0.691 ± 0.036 | 0.685 ± 0.035 | -0.006 ± 0.001 |
+| PPO wide, recurrent | 3 | 0.764 ± 0.007 | 0.751 ± 0.012 | -0.013 ± 0.006 |
+| PPO wide, one axis at a time | 5 | 0.717 ± 0.006 | 0.708 ± 0.006 | -0.009 ± 0.001 |
+| PPO wide | 5 | 0.686 ± 0.019 | 0.680 ± 0.018 | -0.005 ± 0.002 |
 | PPO default | 3 | 0.656 ± 0.023 | 0.645 ± 0.030 | -0.012 ± 0.008 |
 | PPO no randomisation | 3 | 0.000 ± 0.000 | 0.000 ± 0.000 | 0.000 ± 0.000 |

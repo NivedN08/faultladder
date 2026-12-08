@@ -95,3 +95,37 @@
   training library and its own tuning; decide before starting.
 - Spend this round: about $34 at list prices.
 - Next step: paper draft; non-PPO baseline if wanted; full read of LIBERO-CTRL.
+
+## Stacked faults (2026-12-02)
+
+- `faultladder.stack` (version v1, separate from the ladder and the tracks):
+  every pair of axes at all five levels, and sets of three, four and five
+  axes at levels 2 and 3, on matched episodes. Reports: `results/stack.md`
+  (Go1, six baselines, seeds 0 to 2) and `results/g1/stack.md` (G1, four
+  baselines, seeds 0 to 2). Generate with `faultladder.stack_report`; pass
+  `--results results/g1 --out results/g1/stack.md` for the G1.
+- Success falls with every added fault and the single-fault prediction does
+  not: Go1 wide 0.995, 0.947, 0.824, 0.640, 0.499 for one to five faults.
+- One-axis-at-a-time training falls further behind wide as faults stack (Go1
+  0.392 against 0.499 at five faults; G1 0.095 against 0.306).
+- Up to 0.29 of episodes pass under every pair inside a set and fail under
+  the whole set (Go1 privileged, five faults).
+- Not scored: Go1 seeds 3 and 4, G1 no-randomisation.
+- Spend: $49.62 at list prices.
+- `docs/research_log.md` now records every experiment, command, cost and
+  dead end; keep it current.
+
+## G1 strengthening (2026-12-03)
+
+- G1 wide and one-axis now have five seeds; a recurrent G1 baseline has three
+  (0.773 ± 0.018). All are scored on the ladder and the tracks; reports in
+  `results/g1/` regenerated.
+- G1 no-randomisation trained to 15,000 iterations still scores 0 (stands,
+  does not walk): `results/g1/long/`. G4 still fails; G1 stays experimental.
+- Not done: recurrent G1 and seeds 3 and 4 under stacked faults; a non-PPO
+  baseline.
+- Spend: about $31.50 (training $19.54 recorded plus about $4.50 not recorded
+  by killed attempts, scoring $7.45). Modal credits are nearly used up; check
+  the balance before launching anything.
+- Next: paper draft when the owner asks; otherwise ladder v2 fault types or a
+  non-PPO baseline, both of which need more credits.
