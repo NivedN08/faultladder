@@ -5,8 +5,9 @@ FaultLadder score (mean across seeds) when both tolerances (0.25 m/s and 0.5 rad
 | Policy | 0.5x | 0.75x | 1x | 1.5x | 2x |
 | --- | --- | --- | --- | --- | --- |
 | PPO privileged | 0.225 | 0.691 | 0.808 | 0.902 | 0.911 |
-| PPO wide, one axis at a time | 0.374 | 0.622 | 0.713 | 0.818 | 0.848 |
-| PPO wide | 0.015 | 0.428 | 0.689 | 0.836 | 0.869 |
+| PPO wide, recurrent | 0.257 | 0.662 | 0.773 | 0.873 | 0.888 |
+| PPO wide, one axis at a time | 0.387 | 0.625 | 0.715 | 0.817 | 0.848 |
+| PPO wide | 0.028 | 0.435 | 0.690 | 0.836 | 0.869 |
 | PPO default | 0.323 | 0.480 | 0.561 | 0.658 | 0.698 |
 | PPO no randomisation | 0.000 | 0.000 | 0.000 | 0.000 | 0.044 |
-| Rank agreement | 0.400 | 0.800 | 1.000 | 0.800 | 0.800 |
+| Rank agreement | 0.200 | 0.867 | 1.000 | 0.867 | 0.867 |

@@ -93,17 +93,18 @@ Mean over training seeds ± the half-width of the 95% confidence interval. The
 full tables, with every axis, are generated from the saved runs:
 [Go1](results/leaderboard.md), [G1](results/g1/leaderboard.md).
 
-| Policy | What it trains on | Go1 (5 seeds) | G1, experimental (3 seeds) |
+| Policy | What it trains on | Go1 (5 seeds) | G1, experimental (3 or 5 seeds) |
 | --- | --- | --- | --- |
 | PPO privileged | Wide, and the policy is told the fault parameters | 0.874 ± 0.010 | 0.808 ± 0.001 |
-| PPO wide, recurrent | Wide, with an LSTM policy | 0.868 ± 0.008 | not run |
-| PPO wide | Every axis randomised up to level 3 | 0.846 ± 0.017 | 0.689 ± 0.038 |
-| PPO wide, one axis at a time | Wide's ranges, one axis per episode | 0.836 ± 0.009 | 0.713 ± 0.004 |
+| PPO wide, recurrent | Wide, with an LSTM policy | 0.868 ± 0.008 | 0.773 ± 0.018 |
+| PPO wide | Every axis randomised up to level 3 | 0.846 ± 0.017 | 0.690 ± 0.016 |
+| PPO wide, one axis at a time | Wide's ranges, one axis per episode | 0.836 ± 0.009 | 0.715 ± 0.004 |
 | PPO default | mjlab's task as shipped | 0.719 ± 0.017 | 0.561 ± 0.026 |
 | PPO no randomisation | No randomisation | 0.667 ± 0.017 | 0.000 ± 0.000 |
 | Zero agent, random agent | Nothing | 0.000 | 0.000 |
 
-Go1 policies train for 1,320 iterations and G1 policies for 5,000.
+Go1 policies train for 1,320 iterations and G1 policies for 5,000. On the G1,
+wide and one-axis-at-a-time have five seeds and the others three.
 
 ## Compound and onset tracks
 
@@ -135,12 +136,13 @@ scores lower on the compound track (0.914 against 0.940), with a shortfall of
 0.082 ± 0.012 against 0.046 ± 0.007. Training on combined perturbations is what
 narrows the shortfall, and single-axis scores do not show the difference.
 
-The control gives the same result on the G1 (three seeds). There the
-one-axis-at-a-time policy scores higher than wide on the ladder (0.713 ± 0.004
-against 0.689 ± 0.038) and equal on the compound track (0.709 against 0.704),
-so its shortfall is about twice wide's: 0.126 ± 0.010 against 0.059 ± 0.024.
-The other G1 shortfalls are 0.082 for privileged and 0.111 for default, so the
-shortfall does not simply grow as the policy gets weaker.
+The control gives the same result on the G1 (five seeds). There the
+one-axis-at-a-time policy scores higher than wide on the ladder (0.715 ± 0.004
+against 0.690 ± 0.016) and equal on the compound track (0.711 against 0.707),
+so its shortfall is about twice wide's: 0.125 ± 0.004 against 0.059 ± 0.010.
+The other G1 shortfalls are 0.082 for privileged, 0.063 for recurrent and
+0.111 for default, so the shortfall does not simply grow as the policy gets
+weaker.
 
 Every cell of the track runs the same episodes (same start state and command),
 so outcomes can be compared episode by episode. Emergent failures are episodes
@@ -152,8 +154,9 @@ twice, is the noise floor (the simulator is not deterministic).
 | Policy | Go1 emergent | Go1 compensated | Go1 repeat flips | G1 emergent | G1 compensated | G1 repeat flips |
 | --- | --- | --- | --- | --- | --- | --- |
 | PPO privileged | 0.025 | 0.001 | 0.000 | 0.096 | 0.013 | 0.012 |
-| PPO wide | 0.051 | 0.006 | 0.003 | 0.103 | 0.043 | 0.011 |
-| PPO wide, one axis at a time | 0.083 | 0.002 | 0.000 | 0.148 | 0.022 | 0.016 |
+| PPO wide, recurrent | 0.024 | 0.000 | 0.000 | 0.081 | 0.018 | 0.007 |
+| PPO wide | 0.051 | 0.006 | 0.003 | 0.102 | 0.042 | 0.011 |
+| PPO wide, one axis at a time | 0.083 | 0.002 | 0.000 | 0.148 | 0.022 | 0.019 |
 | PPO default | 0.114 | 0.015 | 0.008 | 0.150 | 0.036 | 0.046 |
 
 On the Go1 the shortfall is almost entirely emergent failures, far above the
@@ -164,6 +167,29 @@ and gains 0.043 back.
 The onset track starts a motor fault 5 s into the episode. For every baseline,
 on both robots, the score is within 0.012 of the same fault present from the start, so the
 ladder's static faults stand in for sudden ones on this task.
+
+## Stacked faults
+
+A further sweep ([results/stack.md](results/stack.md),
+[results/g1/stack.md](results/g1/stack.md)) perturbs up to five axes at once
+at levels 2 and 3, and every pair of axes at all five levels, on the same
+episodes throughout (three seeds per baseline).
+
+Success falls with every added fault, while the prediction from the
+single-fault cells barely moves. The Go1 wide policy succeeds in 0.995, 0.947,
+0.824, 0.640 and 0.499 of episodes under one to five faults, against a
+prediction of 0.98 or more throughout. One-axis-at-a-time training matches
+wide on single faults and falls further behind as faults stack: 0.392 against
+0.499 at five faults on the Go1, 0.095 against 0.306 on the G1.
+
+Testing pairs is not enough either. Of the Go1 privileged policy's episodes
+under five faults, 0.29 succeed under every pair of those faults and still
+fail under all five; for wide it is 0.22.
+
+```sh
+uv run modal run --detach modal_app.py::stack --names wide --seeds 0
+uv run python -m faultladder.stack_report
+```
 
 ## Validity gates
 
@@ -190,16 +216,20 @@ upward, and below that only the recurrent and privileged policies swap.
 - The levels were calibrated on the Go1. On the G1 a dead ankle joint still
   succeeds 74% of the time, so that axis does not reach a hard level and G4
   fails there.
-- The G1 policy trained without randomisation never tracks its command after
-  5,000 iterations, so its score of 0 says that this training setup failed, not
-  how robust a working policy of that kind would be. G3 passes on the G1
-  trivially for the same reason.
+- The G1 policy trained without randomisation never tracks its command: it
+  stays upright and does not walk, after 5,000 iterations (three seeds) and
+  after 15,000 (one seed,
+  [results/g1/long](results/g1/long/ppo_nodr_seed0/ladder.json)). Its score of
+  0 says that this training setup fails, not how robust a working policy of
+  that kind would be. G3 passes on the G1 trivially for the same reason.
 - On the Go1 the wide policy scores above 0.9 on payload and latency, which
   leaves little room above it on those axes, and latency is steep for the
   default policy (0.77 at level 2, 0.01 at level 3).
 - A motor fault weakens one joint's gains and torque limit. Locked joints,
   sensor faults and intermittent faults are not covered.
-- The G1 has three seeds per baseline and no recurrent results.
+- The G1 has three seeds for most baselines (five for wide and
+  one-axis-at-a-time), and its recurrent policy is not scored under stacked
+  faults.
 - Baselines are PPO only, with one iteration budget per robot.
 
 ## Related work

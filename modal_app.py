@@ -266,6 +266,42 @@ def evaluate_tracks(
     return report
 
 
+@app.function(gpu=TRAIN_GPUS, timeout=240 * MINUTES, volumes={RUNS: volume}, **_job)
+def evaluate_stack(
+    name: str,
+    agent: str = "ppo",
+    baseline: str = "default",
+    seed: int = 0,
+    eval_seed: int = 0,
+    num_envs: int = 0,
+) -> dict:
+    """Score an agent under stacked faults; ``eval/<name>/stack.json``."""
+    from faultladder import baseline as fl_baseline
+    from faultladder import stack as fl_stack
+    from faultladder.tasks import BASELINES
+
+    path = None
+    task = BASELINES[baseline].eval_task
+    if agent == "ppo":
+        log_dir = Path(RUNS) / BASELINES[baseline].train_task / f"seed{seed}"
+        path = fl_baseline.checkpoints(log_dir)[0]
+    report = fl_stack.evaluate(
+        agent,
+        Path(RUNS) / "eval" / name,
+        checkpoint=path,
+        num_envs=num_envs or None,
+        device="cuda:0",
+        seed=eval_seed,
+        task=task,
+        baseline=baseline if agent == "ppo" else agent,
+    )
+    report["train_seed"] = seed if agent == "ppo" else None
+    report["gpu"] = current_gpu()
+    report["cost_usd"] = report["wall_seconds"] * price_per_second(report["gpu"])
+    volume.commit()
+    return report
+
+
 def _robot(robot: str, out: str) -> tuple[str, Path]:
     """Baseline-name prefix and local results directory of ``robot``."""
     if robot == "go1":
@@ -324,6 +360,46 @@ def tracks(
                 f"compound {scores['compound']['compound']:.3f} "
                 f"(predicted {scores['compound']['predicted']:.3f}), "
                 f"${report['cost_usd']:.2f}",
+                flush=True,
+            )
+
+
+@app.local_entrypoint()
+def stack(
+    names: str = "",
+    seeds: str = "",
+    out: str = "results",
+    robot: str = "go1",
+    num_envs: int = 0,
+):
+    """Score baselines and seeds under stacked faults, eight at a time."""
+    prefix, results = _robot(robot, out)
+    jobs = _runs(robot, names, seeds)
+    for start in range(0, len(jobs), 8):
+        batch = jobs[start : start + 8]
+        calls = [
+            evaluate_stack.spawn(
+                f"{prefix}ppo_{name}_seed{seed}",
+                "ppo",
+                prefix + name,
+                seed,
+                0,
+                num_envs,
+            )
+            for name, seed in batch
+        ]
+        for (name, seed), call in zip(batch, calls, strict=True):
+            report = call.get()
+            path = results / f"ppo_{name}_seed{seed}" / "stack.json"
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.write_text(json.dumps(report, indent=2) + "\n")
+            by_count = report["scores"]["by_count"]
+            print(
+                f"ppo_{name}_seed{seed}: "
+                + ", ".join(
+                    f"{k} faults {v['observed']:.3f}" for k, v in by_count.items()
+                )
+                + f", ${report['cost_usd']:.2f}",
                 flush=True,
             )
 
