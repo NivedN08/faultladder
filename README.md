@@ -267,6 +267,10 @@ Pinned: Python 3.12, mjlab 1.6.0, mujoco 3.11.0, mujoco-warp 3.11.0,
 rsl-rl-lib 5.4.2. `src/faultladder/reacher` is a small two-joint arm
 environment used to practise the workflow; it is not part of the benchmark.
 
+## Acknowledgments
+
+Parts of the code were written with help from AI coding tools (Devin, Claude).
+
 ## Licence
 
 Apache-2.0. See [LICENSE](LICENSE).
